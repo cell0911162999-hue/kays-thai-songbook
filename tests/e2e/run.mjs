@@ -327,6 +327,19 @@ await test('影片和音訊檔的時間碼分開，切換會換回', async () =>
   await p.locator('.ctl').first().click(); await btn(p, '換一支影片').click(); await addVideo(`https://www.youtube.com/watch?v=${VID2}`); eq(await starts(), [], '換影片沿用舊時間碼');
   await p.reload(); await p.locator('.yt').waitFor(); await loaded();
 });
+await test('捲動時影片不會蓋住任何內容（手機、平板、桌面）', async () => {
+  for (const [w, h] of [[390, 844], [700, 900], [860, 700], [900, 640], [1440, 900]]) {
+    await p.setViewportSize({ width: w, height: h });
+    for (const y of [0, 150, 350, 600, 1200]) {
+      await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(60);
+      const hit = await p.evaluate(() => { const v = document.querySelector('.yt').getBoundingClientRect(); return [...document.querySelectorAll('.bar, .song-head, .tabs, .chips, .sections-nav, .review-note, .line, .sec-title')].filter((e) => { if (getComputedStyle(e).position === 'sticky' && v.bottom <= e.getBoundingClientRect().bottom) return false; const r = e.getBoundingClientRect(); return r.width && r.left < v.right - 1 && r.right > v.left + 1 && r.top < v.bottom - 1 && r.bottom > v.top + 1; }).map((e) => e.className); });
+      eq(hit, [], `${w}px 捲到 ${y} 被影片蓋住`);
+    }
+    await layout(p, `${w}px`);
+    if (w === 900) { await p.evaluate(() => scrollTo(0, 400)); await p.screenshot({ path: `${shots}/19-yt-desktop.png` }); }
+  }
+  await p.setViewportSize({ width: 390, height: 844 });
+});
 await test('離開歌曲會關掉影片；備份帶著影片連結與兩組時間碼', async () => {
   const d = await p.evaluate(() => window.__yt.dead || 0); await p.locator('.bar a').click(); await p.waitForFunction((n) => (window.__yt.dead || 0) > n, d); await go(p, '#/settings'); const [x] = await Promise.all([p.waitForEvent('download'), btn(p, '匯出整個歌庫').click()]); const f = path.join(tmp, 'y.json'); await x.saveAs(f); const j = JSON.parse(fs.readFileSync(f));
   eq(j.tracks.find((t) => t.id === SATHU).user.youtubeId, VID2); eq(Object.keys(j.materials.find((m) => m.songId === SATHU).otherTimes), [`yt:${VID}`]);

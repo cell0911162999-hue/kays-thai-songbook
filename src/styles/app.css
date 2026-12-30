@@ -164,11 +164,13 @@ details[open] summary::before { content: '－'; }
 .big-chunk .roman { font-size: 1.35rem; }
 .big-chunk .zh { font-size: 1.2rem; }
 
-/* YouTube 規定播放器要看得到、至少 200px，所以固定在上方，不能藏起來 */
-.yt { position: sticky; top: 0; z-index: 3; height: clamp(200px, 56.25vw, 216px); width: min(100%, 24rem); margin: 0 auto; background: var(--ink); }
+/* 影片不可蓋住歌詞：窄螢幕留在原位跟著頁面捲走，寬螢幕放在右側專用欄 */
+.yt { height: clamp(200px, 56.25vw, 216px); width: min(100%, 24rem); margin: 0 auto; background: var(--ink); }
 .yt iframe { display: block; width: 100%; height: 100%; border: 0; }
-.song:has(.yt) .sections-nav { position: static; }
-html:has(.yt) { scroll-padding-top: 232px; }
+@media (min-width: 860px) {
+  .page.song:has(.yt) { max-width: 68rem; padding-right: 23rem; }
+  .yt { position: fixed; z-index: 3; top: 1rem; right: max(1rem, calc(50vw - 33rem)); width: 21rem; height: 200px; }
+}
 .sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
 
 /* 播放列 */
