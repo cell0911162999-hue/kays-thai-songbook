@@ -1,4 +1,4 @@
-import { cleanChart } from './chart';
+import { cleanCharts } from './chart';
 import { uuid } from './text';
 import type { Chunk, Line, Material, Section, Status, StoredStatus } from './types';
 
@@ -93,7 +93,7 @@ export function parseMaterial(raw: unknown, songId?: string): Material {
     ...(str(raw.timeSource, 50) && { timeSource: str(raw.timeSource, 50) }),
     ...(isObj(raw.otherTimes) && { otherTimes: parseTimes(raw.otherTimes) }),
     ...(isObj(raw.legacy) && { legacy: raw.legacy }),
-    ...(cleanChart(raw.chart) && { chart: cleanChart(raw.chart) }),
+    ...cleanCharts(raw),
     sections: parseSections(raw.sections),
     updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
   };

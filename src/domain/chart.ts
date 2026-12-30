@@ -7,6 +7,11 @@ const CHORD = new RegExp(`^${ROOT}(?:maj|min|dim|aug|sus|add|M|m|\\+|-|°|ø|Δ|
 const tidy = (s: string) => s.replace(/♯/g, '#').replace(/♭/g, 'b');
 export const isChord = (s: string): boolean => s.length <= 16 && CHORD.test(tidy(s));
 
+/** 譜上還沒有和弦的地方，不算和弦也不移調 */
+export const TODO = '?';
+export const chartsOf = (m: Material | undefined): Chart[] => m?.charts ?? (m?.chart ? [m.chart] : []);
+export const chartOf = (m: Material | undefined): Chart | undefined => chartsOf(m)[m?.chartOn ?? 0] ?? chartsOf(m)[0];
+
 // ── 移調 ────────────────────────────────────────────────
 
 const SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -41,7 +46,7 @@ export const shiftBars = (text: string, f: (c: string) => string): string =>
 
 /** 用到的和弦，照出現順序 */
 export function chordsIn(chart: Pick<Chart, 'sections'>): string[] {
-  return [...new Set(chart.sections.flatMap((s) => s.rows).flatMap((r) => (r.kind === 'bars' ? barTokens(r.text).filter(isChord) : r.kind === 'tab' ? [] : r.chords.map((c) => c.chord))))];
+  return [...new Set(chart.sections.flatMap((s) => s.rows).flatMap((r) => (r.kind === 'bars' ? barTokens(r.text).filter(isChord) : r.kind === 'tab' || r.kind === 'note' ? [] : r.chords.map((c) => c.chord).filter((c) => c !== TODO))))];
 }
 
 // ── 把和弦放在字上 ──────────────────────────────────────
@@ -91,7 +96,7 @@ function inline(s: string): { text: string; chords: ChordAt[] } {
   let text = '';
   let pos = 0;
   for (const m of s.matchAll(/\[([^\]\s]+)\]/g)) {
-    if (!isChord(m[1])) continue;
+    if (!isChord(m[1]) && m[1] !== TODO) continue;
     text += s.slice(pos, m.index);
     chords.push({ at: text.length, chord: tidy(m[1]) });
     pos = m.index + m[0].length;
@@ -109,8 +114,8 @@ function above(chordLine: string, lyric: string): ChordAt[] {
   });
 }
 
-type Raw = { kind: 'bars'; text: string } | { kind: 'tab'; lines: string[] } | { kind: 'lyric'; text: string; chords: ChordAt[] };
-type Meta = Pick<Chart, 'key' | 'capo' | 'tempo' | 'time' | 'shift'>;
+type Raw = { kind: 'bars' | 'note'; text: string } | { kind: 'tab'; lines: string[] } | { kind: 'lyric'; text: string; chords: ChordAt[] };
+type Meta = Pick<Chart, 'shapes' | 'key' | 'capo' | 'tempo' | 'time' | 'shift'>;
 
 function scan(src: string): { meta: Meta; sections: { title: string; rows: Raw[] }[] } {
   const meta: Meta = {};
@@ -143,6 +148,9 @@ function scan(src: string): { meta: Meta; sections: { title: string; rows: Raw[]
       continue;
     }
     if (setMeta(s)) continue;
+    const shape = s.match(/^(\S+?)\s*[:=]\s*([xX\d]{6})$/);
+    if (shape && isChord(shape[1])) { (meta.shapes ??= {})[tidy(shape[1])] = shape[2].toLowerCase(); continue; }
+    if (s.startsWith('>')) { rows().push({ kind: 'note', text: s.slice(1).trim() }); continue; }
     const h = s.match(/^#+\s*(.+)$/) ?? s.match(/^【(.+)】$/) ?? (s.match(/^\[([^\]]+)\]$/) && !isChord(s.slice(1, -1)) ? [s, s.slice(1, -1)] : null);
     if (h) { header(h[1]); continue; }
     const bare = s.match(BARE);
@@ -156,7 +164,7 @@ function scan(src: string): { meta: Meta; sections: { title: string; rows: Raw[]
     if (isBars(s)) {
       const next = list[i + 1] ?? '';
       const n = next.trim();
-      const lyric = n && !s.includes('|') && !s.includes('[') && !isBars(n) && !isTab(next) && !/^[#【{[]/.test(n) && !BARE.test(n) && !inline(n).chords.length;
+      const lyric = n && !s.includes('|') && !s.includes('[') && !isBars(n) && !isTab(next) && !/^[#【{[>]/.test(n) && !BARE.test(n) && !inline(n).chords.length;
       if (!lyric) { put(s); continue; }
       const lead = next.length - next.trimStart().length;
       rows().push({ kind: 'lyric', text: n, chords: above(line, next).map((c) => ({ ...c, at: Math.max(0, Math.min(n.length, c.at - lead)) })) });
@@ -192,6 +200,17 @@ function lcs(a: string, b: string): { score: number; map: number[] } {
   }
   map.push(b.length);
   return { score: a.length + b.length ? (2 * t[0]) / (a.length + b.length) : 0, map };
+}
+
+/** 用 === 名稱 === 分開的幾份譜，一次讀完 */
+export function parseCharts(src: string, material?: Material): ChartResult[] {
+  const parts: { name?: string; text: string }[] = [{ text: '' }];
+  for (const line of src.split(/\r?\n/)) {
+    const h = line.trim().match(/^={2,}\s*(.+?)\s*={2,}$/);
+    if (h) parts.push({ name: h[1].slice(0, 40), text: '' }); else parts.at(-1)!.text += `${line}\n`;
+  }
+  const used = parts.slice(0, 13).filter((p) => p.name || p.text.trim());
+  return (used.length ? used : parts).map((p) => { const r = parseChart(p.text, material); return p.name ? { ...r, chart: { name: p.name, ...r.chart } } : r; });
 }
 
 export interface ChartResult { chart: Chart; matched: number; unmatched: string[]; uncovered: Line[]; chords: string[] }
@@ -255,7 +274,7 @@ export function parseChart(src: string, material?: Material): ChartResult {
   const sections = raw.map((s): ChartSection => {
     const rows: ChartRow[] = [];
     for (const r of s.rows) if (r.kind === 'lyric') place(r.text, r.chords, rows); else rows.push(r);
-    return { id: '', title: s.title || (rows.every((r) => r.kind === 'bars' || r.kind === 'tab') ? 'Intro' : '歌詞'), rows };
+    return { id: '', title: s.title || (rows.every((r) => r.kind !== 'line' && r.kind !== 'text') ? 'Intro' : '歌詞'), rows };
   }).filter((s) => s.rows.length).map((s, i) => ({ ...s, id: `c-${i}` }));
   const chart: Chart = { ...meta, sections };
   return { chart, matched, unmatched, uncovered: lines.filter((_, i) => !used.has(i)), chords: chordsIn(chart) };
@@ -287,16 +306,21 @@ const gapsOf = (l: Line | undefined): number[] => {
 };
 
 export function chartText(m: Material | undefined): string {
-  const c = m?.chart;
-  if (!c) {
+  const all = chartsOf(m);
+  if (!m || !all.length) {
     const secs = (m?.sections ?? []).filter((s) => s.lines.length);
     return ['# Intro\n', ...secs.map((s) => `# ${fullTitle(s)}\n${s.lines.map((l) => withChords(lineText(l), [], gapsOf(l))).join('\n')}\n`),
       ...(secs.some((s) => /outro|ending|尾/i.test(fullTitle(s))) ? [] : ['# Outro\n'])].join('\n');
   }
+  return all.map((c) => (c.name ? `=== ${c.name} ===\n\n` : '') + oneText(m, c)).join('\n');
+}
+
+function oneText(m: Material, c: Chart): string {
   const find = lineFinder(m);
-  const head = [c.key && `Key: ${c.key}`, c.capo && `Capo: ${c.capo}`, c.tempo && `Tempo: ${c.tempo}`, c.time && `Time: ${c.time}`, c.shift && `移調: ${c.shift}`].filter(Boolean);
+  const head = [c.key && `Key: ${c.key}`, c.capo && `Capo: ${c.capo}`, c.tempo && `Tempo: ${c.tempo}`, c.time && `Time: ${c.time}`, c.shift && `移調: ${c.shift}`, ...Object.entries(c.shapes ?? {}).map(([k, v]) => `${k} = ${v}`)].filter(Boolean);
   return [...(head.length ? [`${head.join('\n')}\n`] : []), ...c.sections.map((s) => `# ${s.title}\n${s.rows.map((r) => {
     if (r.kind === 'bars') return r.text;
+    if (r.kind === 'note') return `> ${r.text}`;
     if (r.kind === 'tab') return `${r.lines.join('\n')}\n`;
     if (r.kind === 'text') return withChords(r.text, r.chords);
     const l = find(r);
@@ -321,19 +345,27 @@ const int = (v: unknown, lo: number, hi: number) => (Number.isInteger(v) && (v a
 
 export function cleanChart(raw: unknown): Chart | undefined {
   if (!obj(raw) || !Array.isArray(raw.sections)) return undefined;
-  const chords = (v: unknown): ChordAt[] => (Array.isArray(v) ? v : []).slice(0, 100).filter(obj).filter((c) => isChord(str(c.chord, 20))).map((c) => ({ at: int(c.at, 0, 5000) ?? 0, chord: str(c.chord, 20) }));
+  const chords = (v: unknown): ChordAt[] => (Array.isArray(v) ? v : []).slice(0, 100).filter(obj).filter((c) => c.chord === TODO || isChord(str(c.chord, 20))).map((c) => ({ at: int(c.at, 0, 5000) ?? 0, chord: str(c.chord, 20) }));
   const sections = raw.sections.slice(0, 200).filter(obj).map((s, i): ChartSection => ({
     id: `c-${i}`, title: str(s.title, 200) || `段落 ${i + 1}`,
     rows: (Array.isArray(s.rows) ? s.rows : []).slice(0, 1000).filter(obj).flatMap((r): ChartRow[] => {
-      if (r.kind === 'bars') return [{ kind: 'bars', text: str(r.text) }];
+      if (r.kind === 'bars' || r.kind === 'note') return [{ kind: r.kind, text: str(r.text) }];
       if (r.kind === 'tab') return [{ kind: 'tab', lines: (Array.isArray(r.lines) ? r.lines : []).slice(0, 50).map((x) => str(x)) }];
       if (r.kind === 'text') return [{ kind: 'text', text: str(r.text), chords: chords(r.chords) }];
       return r.kind === 'line' ? [{ kind: 'line', lineId: str(r.lineId, 200), text: str(r.text), chords: chords(r.chords) }] : [];
     }),
   }));
+  const shapes = Object.fromEntries(Object.entries(obj(raw.shapes) ? raw.shapes : {}).slice(0, 100).filter((e): e is [string, string] => isChord(e[0]) && /^[x\d]{6}$/.test(String(e[1]))));
   return {
+    ...(str(raw.name, 40) && { name: str(raw.name, 40) }), ...(Object.keys(shapes).length && { shapes }),
     ...(str(raw.key, 20) && { key: str(raw.key, 20) }), ...(str(raw.time, 20) && { time: str(raw.time, 20) }),
     ...(int(raw.capo, 0, 24) && { capo: int(raw.capo, 0, 24) }), ...(int(raw.tempo, 1, 400) && { tempo: int(raw.tempo, 1, 400) }),
     ...(int(raw.shift, -11, 11) && { shift: int(raw.shift, -11, 11) }), sections,
   };
+}
+
+export function cleanCharts(raw: Record<string, unknown>): Pick<Material, 'charts' | 'chartOn'> {
+  const charts = (Array.isArray(raw.charts) ? raw.charts : raw.chart ? [raw.chart] : []).slice(0, 12).map(cleanChart).filter((c) => !!c);
+  const on = int(raw.chartOn, 1, charts.length - 1);
+  return charts.length ? { charts, ...(on && { chartOn: on }) } : {};
 }

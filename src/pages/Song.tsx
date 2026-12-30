@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { chartOf } from '../domain/chart';
 import { alternateHint } from '../domain/io';
 import { groupOf, officialUrl, versionPending } from '../domain/catalog';
 import { allLines, fullTitle, hasTime, missingCount, shortTitle, STATUS_LABEL, statusOf } from '../domain/material';
@@ -28,7 +29,7 @@ export function Song({ track: t, view }: { track: Track; view: string }) {
   const source = activeSource(t, !!audioMeta);
   const key = sourceKey(t, !!audioMeta);
   const stageOn = source === 'youtube' && ['learn', 'timing', 'chords', 'chords-edit'].includes(view);
-  const reading = view === 'learn' || (view === 'chords' && !!m?.chart && status !== 'none');
+  const reading = view === 'learn' || (view === 'chords' && !!chartOf(m) && status !== 'none');
   const stage = useRef<HTMLDivElement>(null);
   const ps = player.usePlayer();
 
@@ -264,7 +265,7 @@ function Learn({ t, guitar }: { t: Track; guitar: boolean }) {
         </details>
       )}
       <nav className="sections-nav" aria-label="段落">
-        {guitar ? m.chart!.sections.map((x) => (
+        {guitar ? chartOf(m)!.sections.map((x) => (
           <button key={x.id} className={x.rows.some((r) => r.kind === 'line' && r.lineId === cur) ? 'chip on' : 'chip'} onClick={() => {
             const first = x.rows.find((r) => r.kind === 'line');
             if (first?.kind === 'line' && lines.some((l) => l.id === first.lineId)) select(first.lineId);

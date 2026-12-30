@@ -360,8 +360,9 @@ if (group === 'chart') {
     await go(p, song(SATHU)); await p.getByRole('link', { name: '吉他譜', exact: true }).click();
     eq(await p.locator('.chart .sec-title').allTextContents(), ['Intro', '主歌', 'Chorus', 'Outro']);
     eq(await p.locator('.bars span').allTextContents(), ['G', 'D/F#', 'Em7', 'C']); ok((await p.locator('.tab-lines').textContent()).startsWith('e|--0--3--|'), '六線譜');
-    eq(await p.locator('.chart .line').first().locator('.piece').evaluateAll((e) => e.map((x) => [x.children[0].textContent, x.children[1].textContent])), [['G', 'สวัส'], ['D', 'ดี']]);
-    ok(await p.locator('.chart .line').first().getByText('sà-wàt-dii').isVisible(), '沒有拼音'); await layout(p, '吉他譜'); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/21-chart.png`, fullPage: true });
+    eq(await p.locator('.chart .line').first().locator('.piece').evaluateAll((e) => e.map((x) => [x.children[0].textContent.trim(), x.children[1].textContent])), [['G', 'สวัส'], ['D', 'ดี']]);
+    ok(await p.locator('.chart .line').first().getByText('sà-wàt-dii').isVisible(), '沒有拼音'); await layout(p, '吉他譜');
+    const tops = await p.locator('.chart .line').first().locator('.piece > :last-child').evaluateAll((e) => e.map((x) => Math.round(x.getBoundingClientRect().top))); ok(Math.max(...tops) - Math.min(...tops) <= 1, `同一句的字高低不齊 ${tops}`); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/21-chart.png`, fullPage: true });
   });
   await test('移調會記住；320px 與桌面不溢出', async () => {
     await btn(p, '升半音').click(); await btn(p, '升半音').click(); await p.locator('output', { hasText: '+2' }).waitFor(); eq(await p.locator('.bars span').allTextContents(), ['A', 'E/G#', 'F#m7', 'D']);
@@ -373,6 +374,14 @@ if (group === 'chart') {
     await p.getByRole('link', { name: '編輯吉他譜' }).click(); ok((await p.getByRole('textbox').inputValue()).includes('[G]สวัส[D]ดี'), '和弦沒寫回');
     await btn(p, '儲存吉他譜').click(); await p.locator('.bars').waitFor(); eq(await p.locator('.chart .line').count(), 5);
     await p.getByRole('link', { name: '編輯吉他譜' }).click(); await btn(p, '移除').click(); await p.getByText('吉他譜已移除').waitFor(); eq(await p.locator('.lyrics .line').count(), 5);
+  });
+  await test('一次匯入兩份譜，按一下切換，各自移調，重開後記得', async () => {
+    await go(p, song(SATHU, 'chords')); await p.getByLabel('吉他譜文字').fill('=== 簡易版 ===\nC = x32010\n# Intro\n| C | G |\n# 主歌\n[C]สวัสดี\n[?]ขอบคุณ\n=== 原版 ===\nC#m7 = x46454\n# 主歌\n[C#m7]สวัสดี');
+    await btn(p, '儲存吉他譜').click(); await p.locator('.bars').waitFor(); eq(await p.locator('.used svg').count(), 1); await p.getByText('待補和弦').waitFor();
+    await btn(p, '升半音').click(); await p.locator('output', { hasText: '+1' }).waitFor(); eq(await p.locator('.used svg').count(), 0);
+    await btn(p, '原版').click(); await p.locator('.used', { hasText: 'C#m7' }).waitFor(); eq(await p.locator('output').textContent(), '0'); await layout(p, '兩份譜');
+    await p.reload(); await p.locator('.used', { hasText: 'C#m7' }).waitFor(); await btn(p, '簡易版').click(); await p.locator('output', { hasText: '+1' }).waitFor();
+    await p.getByRole('link', { name: '編輯吉他譜' }).click(); await btn(p, '移除').click(); await p.getByText('吉他譜已移除').waitFor();
   });
   await test('還沒有教材的歌也能直接加譜', async () => {
     await go(p, song(LIPTA)); await p.getByRole('link', { name: '加入吉他譜' }).click(); await p.getByLabel('吉他譜文字').fill(sheet); await btn(p, '儲存吉他譜').click();

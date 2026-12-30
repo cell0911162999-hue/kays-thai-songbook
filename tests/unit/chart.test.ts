@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chartText, cleanChart, isChord, parseChart, pieces, shiftBars, shifter } from '../../src/domain/chart';
+import { chartOf, chartText, cleanChart, cleanCharts, isChord, parseChart, parseCharts, pieces, shiftBars, shifter } from '../../src/domain/chart';
 import { buildLine, parseMaterial } from '../../src/domain/material';
 import type { Material } from '../../src/domain/types';
 
@@ -58,6 +58,18 @@ it('寫回文字再讀，結果相同；備份讀回也相同', () => {
   const chart = { ...parseChart(src, m).chart, shift: -2 };
   expect(parseChart(chartText({ ...m, chart }), m).chart).toEqual(chart);
   expect(cleanChart(JSON.parse(JSON.stringify(chart)))).toEqual(chart);
-  expect(parseMaterial(JSON.parse(JSON.stringify({ ...m, chart }))).chart).toEqual(chart);
+  expect(parseMaterial(JSON.parse(JSON.stringify({ ...m, chart }))).charts).toEqual([chart]);
   expect(cleanChart({ sections: [{ rows: [{ kind: 'line', chords: [{ at: 'x', chord: '<img>' }] }, { kind: '?' }] }] })!.sections[0].rows).toEqual([{ kind: 'line', lineId: '', text: '', chords: [] }]);
+});
+it('一個檔案兩份譜：名稱、指法、備註、待補和弦，寫回後相同', () => {
+  const src = '=== 簡易版 ===\nCapo: 2\nC = x32010\n# Intro\n> 自由速度\n| C ×2 | Dm C |\n# 主歌\n[C]วันนี้อากาศดี\n[?]เราไปตลาด\n=== 原版 ===\nC#m7: x46454\n# 主歌\n[C#m7]วันนี้อากาศดี';
+  const rs = parseCharts(src, m);
+  expect(rs.map((r) => [r.chart.name, r.chart.shapes, r.chords])).toEqual([['簡易版', { C: 'x32010' }, ['C', 'Dm']], ['原版', { 'C#m7': 'x46454' }, ['C#m7']]]);
+  expect(rs[0].chart.sections[0].rows[0]).toEqual({ kind: 'note', text: '自由速度' });
+  expect(rs[0].chart.sections[1].rows[1]).toMatchObject({ lineId: 'b', chords: [{ at: 0, chord: '?' }] });
+  const charts = rs.map((r) => r.chart);
+  expect(parseCharts(chartText({ ...m, charts }), m).map((r) => r.chart)).toEqual(charts);
+  expect(cleanCharts(JSON.parse(JSON.stringify({ charts, chartOn: 1 })))).toEqual({ charts, chartOn: 1 });
+  expect(chartOf({ ...m, charts, chartOn: 9 })).toBe(charts[0]);
+  expect(cleanCharts({ charts: [], chartOn: 1 })).toEqual({});
 });

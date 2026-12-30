@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useRef, useState } from 'react';
-import { bare, chartText, chordsIn, isChord, lineFinder, parseChart, pieces, sectionsFromChart, shiftBars, shifter } from '../domain/chart';
+import { bare, chartOf, chartsOf, chartText, chordsIn, isChord, lineFinder, parseCharts, pieces, sectionsFromChart, shiftBars, shifter, TODO } from '../domain/chart';
 import { allLines, lineText } from '../domain/material';
 import type { ChordAt, Line, Material, Track } from '../domain/types';
 import { getState, saveMaterial, useLibrary } from '../store/library';
@@ -9,7 +9,7 @@ import { attempt, FileButton, href, Icon, Link, nav, toast } from './ui';
 function Sung({ text, chords, from, last, f }: { text: string; chords: ChordAt[]; from?: number; last?: boolean; f: (c: string) => string }) {
   return (
     <span className="thai sung" lang="th">
-      {pieces(text, chords, from, last).map((p, i) => <span key={i} className="piece"><b className="chord" lang="en">{p.chords.map(f).join(' ')}</b><span>{p.text || '\u00a0'}</span></span>)}
+      {pieces(text, chords, from, last).map((p, i) => <span key={i} className="piece">{p.chords[0] === TODO ? <b className="chord">​<small className="todo">待補和弦</small></b> : <b className="chord" lang="en">{p.chords.filter((c) => c !== TODO).map(f).join(' ') || '\u00a0'}</b>}<span>{p.text || '\u00a0'}</span></span>)}
     </span>
   );
 }
@@ -41,9 +41,30 @@ function Bars({ text }: { text: string }) {
   return <div className="bars">{text.split('|').map((x) => x.trim()).filter(Boolean).map((x, i) => <span key={i}>{mark(x)}</span>)}</div>;
 }
 
+/** 六弦到一弦由左到右；x 不彈，o 空弦 */
+function Shape({ code }: { code: string }) {
+  const frets = [...code].map((c) => (c === 'x' ? -1 : +c));
+  const top = Math.max(...frets);
+  const base = top > 4 ? Math.min(...frets.filter((n) => n > 0)) : 1;
+  const x = (i: number) => 14 + i * 9;
+  return (
+    <svg width="70" height="66" viewBox="0 0 70 66" role="img" aria-label={`指法 ${code}`}>
+      <g stroke="currentColor" strokeWidth="1" opacity=".55">
+        {frets.map((_, i) => <path key={i} d={`M${x(i)} 14V62`} />)}
+        {[0, 1, 2, 3, 4].map((n) => <path key={n} d={`M14 ${14 + n * 12}H59`} strokeWidth={n === 0 && base === 1 ? 3 : 1} />)}
+      </g>
+      {frets.map((n, i) => (n > 0 ? <circle key={i} cx={x(i)} cy={14 + (n - base) * 12 + 6} r="4" fill="currentColor" />
+        : <text key={i} x={x(i)} y="9" textAnchor="middle" fontSize="9" fill="currentColor">{n < 0 ? '×' : '○'}</text>))}
+      {base > 1 && <text x="2" y="24" fontSize="10" fill="currentColor">{base}</text>}
+    </svg>
+  );
+}
+
 interface ViewProps { m: Material; cur: string | undefined; onSelect: (id: string) => void; showRoman: boolean; showZh: boolean }
 export function ChartView({ m, cur, onSelect, showRoman, showZh }: ViewProps) {
-  const c = m.chart!;
+  const c = chartOf(m)!;
+  const all = chartsOf(m);
+  const on = all.indexOf(c);
   const f = useMemo(() => shifter(c), [c]);
   const find = useMemo(() => lineFinder(m), [m]);
   const shift = c.shift ?? 0;
@@ -51,15 +72,19 @@ export function ChartView({ m, cur, onSelect, showRoman, showZh }: ViewProps) {
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const move = (d: 1 | -1) => { queue.current = queue.current.then(() => attempt(() => {
     const now = getState().materials[m.songId];
-    const n = Math.max(-11, Math.min(11, (now.chart?.shift ?? 0) + d));
-    return saveMaterial({ ...now, chart: { ...now.chart!, shift: n || undefined } });
+    const at = chartOf(now)!;
+    const n = Math.max(-11, Math.min(11, (at.shift ?? 0) + d));
+    return saveMaterial({ ...now, chart: undefined, charts: chartsOf(now).map((x) => (x === at ? { ...x, shift: n || undefined } : x)) });
   })); };
   const facts = [c.key && `Key ${c.key}`, c.capo && `Capo ${c.capo}`, c.tempo && `速度 ${c.tempo}`, c.time].filter(Boolean).join('，');
   const seen = new Set<string>();
   return (
     <div className="chart">
+      {all.length > 1 && <div className="chips" role="group" aria-label="譜的版本">{all.map((x, i) => (
+        <button key={i} className={i === on ? 'chip on' : 'chip'} aria-pressed={i === on} onClick={() => attempt(() => saveMaterial({ ...getState().materials[m.songId], chartOn: i }))}>{x.name || `第 ${i + 1} 份`}</button>))}</div>}
       {facts && <p>{facts}</p>}
-      <p className="used" aria-label="用到的和弦">{chordsIn(c).map((x) => <b key={x} className="chord">{f(x)}</b>)}</p>
+      <div className="used" role="group" aria-label="用到的和弦">{chordsIn(c).map((x) => <span key={x}><b className="chord">{f(x)}</b>{!shift && c.shapes?.[x] && <Shape code={c.shapes[x]} />}</span>)}</div>
+      {shift !== 0 && c.shapes && <p className="muted small">移調後指法不同，先不顯示指法圖。按回 0 就會出現。</p>}
       <div className="row tight">
         <span>移調</span>
         <button className="btn tiny" aria-label="降半音" disabled={shift <= -11} onClick={() => move(-1)}>−</button>
@@ -73,6 +98,7 @@ export function ChartView({ m, cur, onSelect, showRoman, showZh }: ViewProps) {
           <h2 className="sec-title">{s.title}</h2>
           {s.rows.map((r, i) => {
             if (r.kind === 'bars') return <Bars key={i} text={shiftBars(r.text, f)} />;
+            if (r.kind === 'note') return <p key={i} className="muted small">{r.text}</p>;
             if (r.kind === 'tab') return <pre key={i} className="tab-lines" tabIndex={0} aria-label="六線譜">{r.lines.join('\n')}</pre>;
             const line = r.kind === 'line' ? find(r) : undefined;
             const id = line && !seen.has(line.id) ? line.id : undefined;
@@ -93,8 +119,8 @@ export function ChartEditor({ track }: { track: Track }) {
   const old = useLibrary().materials[track.id];
   const [start] = useState(() => chartText(old));
   const [text, setText] = useState(start);
-  const r = useMemo(() => parseChart(text, old), [text, old]);
-  const music = r.chords.length > 0 || r.chart.sections.some((s) => s.rows.some((x) => x.kind === 'tab'));
+  const list = useMemo(() => parseCharts(text, old), [text, old]);
+  const music = list.every((r) => r.chords.length > 0 || r.chart.sections.some((s) => s.rows.some((x) => x.kind === 'tab')));
 
   const file = async (f: File) => {
     if (f.size > 200_000) return toast('檔案太大，這不像是文字譜。', true);
@@ -102,34 +128,36 @@ export function ChartEditor({ track }: { track: Track }) {
   };
   const save = async () => {
     let m = old ?? newMaterial(track.id);
-    let chart = r.chart;
+    let charts = list.map((r) => r.chart);
     if (!allLines(m).length) {
-      m = { ...m, status: 'partial', sections: sectionsFromChart(chart) };
-      chart = parseChart(text, m).chart;
+      m = { ...m, status: 'partial', sections: sectionsFromChart(charts[0]) };
+      charts = parseCharts(text, m).map((r) => r.chart);
     }
-    if (await attempt(() => saveMaterial({ ...m, chart }, '更新吉他譜之前'), '吉他譜已儲存')) nav(href('song', track.id, 'chords'));
+    if (await attempt(() => saveMaterial({ ...m, chart: undefined, charts, chartOn: Math.min(m.chartOn ?? 0, charts.length - 1) || undefined }, '更新吉他譜之前'), '吉他譜已儲存')) nav(href('song', track.id, 'chords'));
   };
-  const remove = () => attempt(() => saveMaterial({ ...old, chart: undefined }, '移除吉他譜之前'), '吉他譜已移除').then((ok) => ok && nav(href('song', track.id)));
+  const remove = () => attempt(() => saveMaterial({ ...old, chart: undefined, charts: undefined, chartOn: undefined }, '移除吉他譜之前'), '吉他譜已移除').then((ok) => ok && nav(href('song', track.id)));
 
   return (
     <section className="chart-editor">
-      <h1>{old?.chart ? '編輯吉他譜' : '加入吉他譜'}</h1>
+      <h1>{chartOf(old) ? '編輯吉他譜' : '加入吉他譜'}</h1>
       <p>選擇譜的文字檔，或直接在歌詞裡打和弦。和弦用中括號，放在要換和弦的那個字前面，例如 <code>[G]สวัส[D]ดี</code>。</p>
-      <p className="muted small">段落名稱前面加 #。前奏、間奏、尾奏直接寫和弦，例如 <code>| G | D | Em | C |</code>。六線譜可以整段貼上。</p>
+      <p className="muted small">段落名稱前面加 #。前奏、間奏、尾奏直接寫和弦，例如 <code>| G | D | Em | C |</code>。六線譜可以整段貼上。還不知道的和弦打 <code>[?]</code>。</p>
       <div className="row"><FileButton accept=".txt,.cho,.pro,.chopro,.crd,text/plain" onFile={file}>選擇譜的檔案</FileButton></div>
       <label className="field">吉他譜<textarea aria-label="吉他譜文字" rows={18} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} autoCapitalize="off" autoCorrect="off" /></label>
       <div role="status">
-        {!music ? <p className="muted">還沒有和弦。</p> : (
-          <>
+        {!music && <p className="muted">{list.length > 1 && list.some((r) => r.chords.length) ? '有一份譜還沒有和弦。' : '還沒有和弦。'}</p>}
+        {music && list.map((r, i) => (
+          <div key={i} className="chart-check">
+            {r.chart.name && <h2>{r.chart.name}</h2>}
             <p>找到 {r.chords.length} 種和弦：{r.chords.join('、')}</p>
             {allLines(old).length > 0 && <p>{r.matched} 句歌詞和教材對上了。</p>}
-          </>
-        )}
+            {r.unmatched.length > 0 && <div className="notice"><p>這 {r.unmatched.length} 句和教材對不上，會照譜上的文字顯示，沒有拼音和中文：</p><ul>{r.unmatched.slice(0, 20).map((x, k) => <li key={k} lang="th">{x}</li>)}</ul></div>}
+            {r.uncovered.length > 0 && r.matched > 0 && <div className="notice"><p>教材裡有 {r.uncovered.length} 句不在譜裡，吉他譜不會顯示：</p><ul>{r.uncovered.slice(0, 20).map((x) => <li key={x.id} lang="th">{lineText(x)}</li>)}</ul></div>}
+          </div>
+        ))}
       </div>
-      {music && r.unmatched.length > 0 && <div className="notice"><p>這 {r.unmatched.length} 句和教材對不上，會照譜上的文字顯示，沒有拼音和中文：</p><ul>{r.unmatched.slice(0, 20).map((x, i) => <li key={i} lang="th">{x}</li>)}</ul></div>}
-      {music && r.uncovered.length > 0 && r.matched > 0 && <div className="notice"><p>教材裡有 {r.uncovered.length} 句不在譜裡，吉他譜不會顯示：</p><ul>{r.uncovered.slice(0, 20).map((x) => <li key={x.id} lang="th">{lineText(x)}</li>)}</ul></div>}
       <div className="row end sticky-actions">
-        {old?.chart && <button className="btn danger-text" onClick={remove}>移除</button>}
+        {chartOf(old) && <button className="btn danger-text" onClick={remove}>移除</button>}
         <button className="btn primary" disabled={!music} onClick={save}><Icon name="music" size={18} />儲存吉他譜</button>
       </div>
     </section>

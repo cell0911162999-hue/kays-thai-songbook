@@ -3,6 +3,7 @@ import catalog from '../../data/catalog.seed.json';
 import { groupOf, seedTracks } from '../domain/catalog';
 import { mergeTrack, parseImport, type Parsed } from '../domain/io';
 import { allLines, appendSections, stripTimes } from '../domain/material';
+import { chartsOf } from '../domain/chart';
 import { alignTimes, sourceKey } from '../domain/source';
 import { uuid } from '../domain/text';
 import type {
@@ -252,19 +253,20 @@ export async function restoreSnapshot(id: string): Promise<void> {
 }
 
 export type Conflict = 'keep' | 'append' | 'replace';
-export const sameMaterial = (a: Material, b: Material): boolean => JSON.stringify([a.sections, a.status, a.notes, a.chart]) === JSON.stringify([b.sections, b.status, b.notes, b.chart]);
+export const sameMaterial = (a: Material, b: Material): boolean => JSON.stringify([a.sections, a.status, a.notes, chartsOf(a)]) === JSON.stringify([b.sections, b.status, b.notes, chartsOf(b)]);
 export const defaultConflict = (old: Material, inc: Material, kind: Parsed['kind']): Conflict =>
   sameMaterial(old, inc) ? 'keep' : kind === 'backup' ? (inc.updatedAt > old.updatedAt ? 'replace' : 'keep') : 'append';
 
 export function mergeMaterial(old: Material | undefined, inc: Material, how: Conflict): Material | null {
   if (!old) return inc;
   if (how === 'keep') return null;
-  if (how === 'replace') return { ...inc, chart: inc.chart ?? old.chart };
+  if (how === 'replace') return chartsOf(inc).length ? inc : { ...inc, charts: chartsOf(old), chartOn: old.chartOn };
   const r = appendSections(old.sections, inc.sections);
-  const chart = old.chart ?? inc.chart;
-  if (!r.added) return chart === old.chart ? null : { ...old, chart };
+  const adds = !chartsOf(old).length && chartsOf(inc).length > 0;
+  const charts = adds ? { charts: chartsOf(inc) } : {};
+  if (!r.added) return adds ? { ...old, ...charts } : null;
   const downgrade = old.status === 'reviewed' ? 'draft' : old.status;
-  return { ...old, chart, sections: r.sections, status: inc.status === 'partial' ? 'partial' : downgrade };
+  return { ...old, ...charts, sections: r.sections, status: inc.status === 'partial' ? 'partial' : downgrade };
 }
 
 export async function applyImport(p: Parsed, choices: Record<string, Conflict>, keepTimes: boolean): Promise<void> {

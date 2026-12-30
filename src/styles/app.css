@@ -167,15 +167,19 @@ details[open] summary::before { content: '－'; }
 .chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .chart section { gap: .5rem; }
 .chord { color: var(--indigo); font: 700 1.05rem/1.3 var(--ui); white-space: nowrap; }
-.used { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.used { display: flex; gap: .2rem .8rem; overflow-x: auto; }
+.used span { flex: none; display: grid; justify-items: center; }
+.todo { color: var(--muted); font-size: .8rem; font-weight: 400; line-height: 1; white-space: nowrap; }
+.chart-check { display: grid; gap: .4rem; margin-bottom: 1rem; }
 .chart .line { cursor: pointer; }
 .chart .line-main { padding: .4rem .5rem .5rem .6rem; }
 .chart .chunk { min-width: 0; }
 .chart .roman, .chart .zh { font-size: 1rem; }
 .piece { display: inline-grid; justify-items: start; }
-.piece .chord { min-height: 1.3em; padding-right: .35rem; }
+.piece > :first-child { height: 1.4rem; line-height: 1.4rem; padding-right: .35rem; }
 .piece .thai, .sung { line-height: 1.6; }
-.bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: .4rem; border-right: 1px solid var(--muted); }
+.bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: .4rem; }
+.bars span:last-child, .bars span:nth-child(4n) { border-right: 1px solid var(--muted); }
 .bars span { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .3rem; padding: .3rem .5rem; border-left: 1px solid var(--muted); }
 .bars-line { white-space: pre-wrap; }
 .tab-lines { margin: 0; padding: .5rem 0; overflow-x: auto; font: .85rem/1.4 ui-monospace, Menlo, Consolas, monospace; }

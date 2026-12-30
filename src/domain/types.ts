@@ -71,10 +71,11 @@ export type ChartRow =
   | { kind: 'line'; lineId: string; text: string; chords: ChordAt[] }
   | { kind: 'text'; text: string; chords: ChordAt[] }
   | { kind: 'bars'; text: string }
-  | { kind: 'tab'; lines: string[] };
+  | { kind: 'tab'; lines: string[] }
+  | { kind: 'note'; text: string };
 export interface ChartSection { id: string; title: string; rows: ChartRow[] }
 /** 吉他譜有自己的段落順序，歌詞只引用教材的行，教材改了會跟著變 */
-export interface Chart { key?: string; capo?: number; tempo?: number; time?: string; shift?: number; sections: ChartSection[] }
+export interface Chart { name?: string; /** 和弦 → 六弦到一弦的指法，例如 x32010 */ shapes?: Record<string, string>; key?: string; capo?: number; tempo?: number; time?: string; shift?: number; sections: ChartSection[] }
 
 export type StoredStatus = 'partial' | 'draft' | 'reviewed';
 export type Status = 'none' | StoredStatus | 'timed';
@@ -94,6 +95,10 @@ export interface Material {
   /** 其他錄音的時間碼 */
   otherTimes?: Record<string, Record<string, { start: number | null; end: number | null }>>;
   sections: Section[];
+  /** 同一首歌可以有好幾份譜（簡易版、原版），chartOn 是目前看的那份 */
+  charts?: Chart[];
+  chartOn?: number;
+  /** 早期只存一份譜的欄位，只讀不寫 */
   chart?: Chart;
   updatedAt: number;
 }
