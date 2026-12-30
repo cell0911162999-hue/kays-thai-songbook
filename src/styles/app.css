@@ -144,7 +144,7 @@ details[open] summary::before { content: '－'; }
 .plain { font-size: 1.15rem; line-height: 1.8; }
 .full { margin-top: .4rem; padding-top: .3rem; border-top: 1px dashed var(--line); }
 
-/* 專注時收起歌曲資料，畫面留給前後三句 */
+/* 專注時收起歌曲資料、放大泰文，歌詞仍完整列出，可以自己往下滑 */
 .song:has(.focus) :is(.song-head, .review-note) { display: none; }
 .page.song { gap: .7rem; }
 
@@ -158,7 +158,6 @@ details[open] summary::before { content: '－'; }
 .thai .star { margin-left: .2rem; vertical-align: super; }
 .q { margin-left: .15rem; font-weight: 600; font-size: .85rem; }
 .focus .thai { font-size: 1.6875rem; }
-.focus .line:not(.current) { opacity: .6; }
 .big-chunk { color: var(--c); border-bottom: 4px solid var(--c); justify-self: start; padding-bottom: .4rem; }
 .big-chunk .thai { font-size: 2.1rem; }
 .big-chunk .roman { font-size: 1.35rem; }
@@ -168,6 +167,7 @@ details[open] summary::before { content: '－'; }
 .yt { height: clamp(200px, 56.25vw, 216px); width: min(100%, 24rem); margin: 0 auto; background: var(--ink); }
 .yt iframe { display: block; width: 100%; height: 100%; border: 0; }
 @media (min-width: 860px) {
+  .sections-nav { flex-wrap: wrap; margin: 0; padding-inline: 0; }
   .page.song:has(.yt) { max-width: 68rem; padding-right: 23rem; }
   .yt { position: fixed; z-index: 3; top: 1rem; right: max(1rem, calc(50vw - 33rem)); width: 21rem; height: 200px; }
 }

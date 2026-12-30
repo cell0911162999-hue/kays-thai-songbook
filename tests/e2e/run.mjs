@@ -147,7 +147,7 @@ await test('顯示開關、專注、手動切句、語塊收藏與筆記', async
   await btn(p, '全行翻譯').click(); ok(await p.locator('.full').count() > 0, '沒有全行翻譯'); await btn(p, '全行翻譯').click();
   await btn(p, '下一句').click(); await btn(p, '下一句').click();
   ok(await p.locator('.line').nth(2).evaluate((e) => e.classList.contains('current')), '沒有切到第三句');
-  await btn(p, '專注').click(); eq(await p.locator('.line').count(), 3); await layout(p, '專注'); await p.screenshot({ path: `${shots}/6-focus.png` }); await btn(p, '專注').click();
+  await btn(p, '專注').click(); eq(await p.locator('.line').count(), 26, '專注時歌詞不完整'); ok(!await p.locator('.song-head').isVisible(), '專注時沒收起歌曲資料'); await layout(p, '專注'); await p.screenshot({ path: `${shots}/6-focus.png` }); await btn(p, '專注').click();
   await p.locator('.line').nth(2).locator('.chunk').first().click(); await btn(p, '收藏語塊').click(); await btn(p, '取消收藏').waitFor();
   await p.getByLabel('詞法或句型筆記').fill('測試筆記'); await btn(p, '儲存筆記').click(); await p.getByText('筆記已儲存').waitFor();
   await p.screenshot({ path: `${shots}/7-chunk.png` }); await btn(p, '關閉').click();
@@ -307,7 +307,7 @@ await fixture(false);
 await test('加入影片：壞連結說明原因，好連結顯示播放器', async () => {
   await go(p, song(SATHU)); await btn(p, '加入跟唱來源').click(); await p.getByLabel('YouTube 影片連結').fill('https://evil.com/watch?v=' + VID); await btn(p, '加入影片').click(); await p.getByText('看不到 YouTube 影片連結').waitFor();
   await addVideo(`聽 https://youtu.be/${VID}?si=x`); const b = await p.locator('.yt iframe').boundingBox(); ok(b.width >= 200 && b.height >= 200, '播放器小於 200px'); await layout(p, 'YouTube');
-  eq(await p.evaluate(() => window.__yt.ref), 'strict-origin-when-cross-origin'); ok((await p.evaluate(() => window.__yt.src)).includes(VID), '影片 ID 不對');
+  eq(await p.evaluate(() => window.__yt.ref), 'strict-origin-when-cross-origin'); await p.getByText('這首還沒標時間').waitFor(); ok((await p.evaluate(() => window.__yt.src)).includes(VID), '影片 ID 不對');
 });
 await test('拖曳不會自己播；播放、暫停、變速', async () => {
   await seek(3); await p.waitForTimeout(300); eq(await btn(p, '播放').count(), 1, '拖曳後自己播了'); ok(Math.abs(await cur(p) - 3) < 0.1, '位置沒更新');
@@ -316,7 +316,7 @@ await test('拖曳不會自己播；播放、暫停、變速', async () => {
 await test('用影片標時間、自動跟句、單句循環', async () => {
   await go(p, song(SATHU, 'timing')); await p.waitForFunction(() => document.querySelector('.mark')?.disabled === false);
   for (const t of [0.5, 2, 4, 6, 8]) { await seek(t); await p.locator('.mark').click(); } await seek(10); await btn(p, '標記最後一句終點').click(); await layout(p, 'YouTube 標時間'); await p.screenshot({ path: `${shots}/18-yt-timing.png` }); await btn(p, '儲存').click(); await p.getByText('已儲存 5 句的時間').waitFor(); await btn(p, '離開').click();
-  await loaded(); await p.locator('.line').nth(1).locator('.line-pick').click(); await p.locator('.ctl').first().click(); await p.locator('.option', { hasText: '這一句' }).click(); await btn(p, '關閉').click(); await btn(p, '播放').click();
+  await loaded(); eq(await p.getByText('沒標時間').count() + await p.getByText('還沒標時間').count(), 0, '標完還在提示'); await p.locator('.line').nth(1).locator('.line-pick').click(); await p.locator('.ctl').first().click(); await p.locator('.option', { hasText: '這一句' }).click(); await btn(p, '關閉').click(); await btn(p, '播放').click();
   const s = []; for (let i = 0; i < 75; i++) { s.push(await cur(p)); await p.waitForTimeout(60); } const back = s.filter((x, i) => i && x < s[i - 1] - 0.8).length; ok(back >= 1, '沒有循環'); ok(Math.max(...s) < 4.4 && Math.min(...s.slice(3)) > 1.9, `範圍跑掉 ${Math.min(...s.slice(3))}–${Math.max(...s)}`);
   ok(await p.locator('.line').nth(1).evaluate((e) => e.classList.contains('current')), '循環時跳句'); await p.screenshot({ path: `${shots}/17-yt.png` });
   await p.locator('.ctl').first().click(); await p.locator('.option', { hasText: '不循環' }).click(); await btn(p, '關閉').click(); await p.waitForFunction(() => document.querySelectorAll('.line')[2].classList.contains('current')); await btn(p, '暫停').click();

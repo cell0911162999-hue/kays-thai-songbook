@@ -232,7 +232,8 @@ function Learn({ t }: { t: Track }) {
   const sheetChunk: Chunk | undefined = sheetLine?.type === 'chunks' ? sheetLine.chunks[sheet!.i] : undefined;
   const missing = missingCount(m);
   const status = statusOf(m);
-  const visible = (id: string) => { const i = lines.findIndex((l) => l.id === id); return !s.focus || Math.abs(i - idx) <= 1; };
+  const untimed = lines.filter((l) => !hasTime(l)).length;
+  const hasSource = !!activeSource(t, !!lib.audioMeta[t.id]);
 
   return (
     <>
@@ -262,14 +263,15 @@ function Learn({ t }: { t: Track }) {
           <button key={x.id} className={x.lines.some((l) => l.id === cur) ? 'chip on' : 'chip'} onClick={() => {
             if (x.lines[0]) select(x.lines[0].id);
             setFollow(true);
-            setTimeout(() => (s.focus ? scrollTo_(x.lines[0]?.id) : document.getElementById(`sec-${x.id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })), 0);
+            setTimeout(() => document.getElementById(`sec-${x.id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 0);
           }}>{shortTitle(x)}</button>
         ))}
       </nav>
+      {hasSource && untimed > 0 && (
+        <p className="muted small">{untimed === lines.length ? '這首還沒標時間，歌詞不會跟著音樂走，請自己往下滑。' : `還有 ${untimed} 句沒標時間，唱到那裡歌詞不會跟著走。`}<Link to={href('song', t.id, 'timing')}>標記時間</Link></p>
+      )}
       <div className={s.focus ? 'lyrics focus' : 'lyrics'}>
         {m.sections.map((x) => {
-          const shown = x.lines.filter((l) => visible(l.id));
-          if (s.focus && !shown.length) return null;
           return (
             <section key={x.id} id={`sec-${x.id}`}>
               <h2 className="sec-title">{fullTitle(x)}</h2>
@@ -277,7 +279,7 @@ function Learn({ t }: { t: Track }) {
                 <p className="empty">{x.repeatOf ? <>這段應是重複 {x.repeatOf.map((id) => m.sections.find((y) => y.id === id)).filter((y) => !!y).map((y, i) => <span key={y.id}>{i > 0 && '、'}<button className="link-btn" onClick={() => document.getElementById(`sec-${y.id}`)?.scrollIntoView({ behavior: 'smooth' })}>{shortTitle(y)}</button></span>)}，次序還沒核對，所以先不列歌詞。</> : '這段還沒有歌詞。'}</p>
               )}
               <ol className="lines">
-                {shown.map((l) => <LyricLine key={l.id} line={l} current={l.id === cur} showRoman={s.showRoman} showZh={s.showZh} showFull={s.showFull} favs={favs}
+                {x.lines.map((l) => <LyricLine key={l.id} line={l} current={l.id === cur} showRoman={s.showRoman} showZh={s.showZh} showFull={s.showFull} favs={favs}
                   onSelect={() => select(l.id)} onChunk={(_, i) => { setCur(l.id); setSheet({ lineId: l.id, i }); }} />)}
               </ol>
             </section>
