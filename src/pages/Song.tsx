@@ -8,6 +8,7 @@ import type { Chunk, Track } from '../domain/types';
 import { LyricLine } from '../components/ChunkLine';
 import { ChunkSheet } from '../components/ChunkSheet';
 import { MaterialEditor } from '../components/MaterialEditor';
+import { ChartEditor, ChartView } from '../components/GuitarChart';
 import { AddMaterial } from '../components/AddMaterial';
 import { PlayerBar, SourceSetup } from '../components/PlayerBar';
 import { SongInfo } from '../components/SongInfo';
@@ -26,7 +27,8 @@ export function Song({ track: t, view }: { track: Track; view: string }) {
   const audioMeta = lib.audioMeta[t.id];
   const source = activeSource(t, !!audioMeta);
   const key = sourceKey(t, !!audioMeta);
-  const stageOn = source === 'youtube' && (view === 'learn' || view === 'timing');
+  const stageOn = source === 'youtube' && ['learn', 'timing', 'chords', 'chords-edit'].includes(view);
+  const reading = view === 'learn' || (view === 'chords' && !!m?.chart && status !== 'none');
   const stage = useRef<HTMLDivElement>(null);
   const ps = player.usePlayer();
 
@@ -76,7 +78,7 @@ export function Song({ track: t, view }: { track: Track; view: string }) {
   const sub = view !== 'learn';
 
   return (
-    <main className={`page song ${view === 'learn' && (status !== 'none' || source) ? 'with-bar' : ''}`}>
+    <main className={`page song ${reading && (status !== 'none' || source) ? 'with-bar' : ''}`}>
       <header className="bar">
         <Link className="icon-btn" to={sub ? href('song', t.id) : href('artist', groupOf(t))} aria-label={sub ? '回歌曲' : '回歌手頁'}><Icon name="back" /></Link>
         <span className="bar-title">{sub && t.displayTitle}</span>
@@ -109,9 +111,10 @@ export function Song({ track: t, view }: { track: Track; view: string }) {
       {view === 'edit' ? <MaterialEditor track={t} />
         : view === 'import' ? <AddMaterial track={t} />
           : view === 'timing' && m && source ? <TimingTool track={t} material={m} />
+            : view === 'chords-edit' || (view === 'chords' && !reading) ? <ChartEditor track={t} />
             : view === 'timing' ? <p className="empty">要先有教材，再加上 YouTube 影片或音訊檔，才能標記時間。</p>
               : status === 'none' ? <NoMaterial t={t} />
-                : <Learn t={t} />}
+                : <Learn t={t} guitar={view === 'chords'} />}
       {view === 'learn' && status === 'none' && source && <PlayerBar track={t} sections={[]} currentId={undefined} onStep={() => {}} />}
       {info && <SongInfo track={t} onClose={() => setInfo(false)} />}
     </main>
@@ -150,6 +153,7 @@ function NoMaterial({ t }: { t: Track }) {
     <section className="no-material">
       <p>這首還沒有教材。可以先聽歌，之後有歌詞再補，一次加一句也行。</p>
       <Link className="btn primary big" to={href('song', t.id, 'import')}><Icon name="plus" />新增三語教材</Link>
+      <Link className="btn big" to={href('song', t.id, 'chords')}>加入吉他譜</Link>
       <button className="btn big" onClick={() => attempt(() => updateUser(t.id, { later: true }), '已放進「稍後學」').then((ok) => ok && nav(href()))}>先收藏，稍後學</button>
       {t.user.later && <button className="link-btn" onClick={() => attempt(() => updateUser(t.id, { later: undefined }), '已移出「稍後學」')}>移出「稍後學」</button>}
       {!activeSource(t, !!lib.audioMeta[t.id]) && <><h2>跟唱</h2><SourceSetup track={t} /></>}
@@ -158,7 +162,7 @@ function NoMaterial({ t }: { t: Track }) {
   );
 }
 
-function Learn({ t }: { t: Track }) {
+function Learn({ t, guitar }: { t: Track; guitar: boolean }) {
   const lib = useLibrary();
   const m = lib.materials[t.id];
   const s = useSettings();
@@ -238,17 +242,18 @@ function Learn({ t }: { t: Track }) {
   return (
     <>
       <nav className="tabs" aria-label="歌曲區域">
-        <span className="tab on" aria-current="page">學習</span>
+        {[['學習', false], ['吉他譜', true]].map(([label, g]) => (g === guitar ? <span key={String(label)} className="tab on" aria-current="page">{label}</span>
+          : <Link key={String(label)} className="tab" to={g ? href('song', t.id, 'chords') : href('song', t.id)}>{label}</Link>))}
         <Link className="tab" to={href('song', t.id, 'edit')}>教材編輯</Link>
         <Link className="tab" to={href('song', t.id, 'import')}>新增段落</Link>
       </nav>
       <div className="chips">
         <Toggle on={s.showRoman} onChange={(v) => setSettings({ showRoman: v })}>拼音</Toggle>
         <Toggle on={s.showZh} onChange={(v) => setSettings({ showZh: v })}>中文</Toggle>
-        <Toggle on={s.showFull} onChange={(v) => setSettings({ showFull: v })}>全行翻譯</Toggle>
-        <Toggle on={s.focus} onChange={(v) => { setSettings({ focus: v }); if (!v) setTimeout(() => scrollTo_(curRef.current), 0); }}>專注</Toggle>
+        {!guitar && <Toggle on={s.showFull} onChange={(v) => setSettings({ showFull: v })}>全行翻譯</Toggle>}
+        {!guitar && <Toggle on={s.focus} onChange={(v) => { setSettings({ focus: v }); if (!v) setTimeout(() => scrollTo_(curRef.current), 0); }}>專注</Toggle>}
       </div>
-      {(status === 'draft' || status === 'partial' || m.lyricsNeedsReview) && (
+      {!guitar && (status === 'draft' || status === 'partial' || m.lyricsNeedsReview) && (
         <details className="review-note"><summary>教材說明{missing > 0 && `：${missing} 句有空白欄位`}</summary>
           <p>目前狀態：{STATUS_LABEL[status]}</p>
           {m.legacy?.title ? <p>原教材名稱：{String(m.legacy.title)}</p> : null}
@@ -259,7 +264,14 @@ function Learn({ t }: { t: Track }) {
         </details>
       )}
       <nav className="sections-nav" aria-label="段落">
-        {m.sections.map((x) => (
+        {guitar ? m.chart!.sections.map((x) => (
+          <button key={x.id} className={x.rows.some((r) => r.kind === 'line' && r.lineId === cur) ? 'chip on' : 'chip'} onClick={() => {
+            const first = x.rows.find((r) => r.kind === 'line');
+            if (first?.kind === 'line' && lines.some((l) => l.id === first.lineId)) select(first.lineId);
+            setFollow(true);
+            document.getElementById(`sec-${x.id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          }}>{shortTitle({ id: x.id, title: x.title, lines: [] })}</button>
+        )) : m.sections.map((x) => (
           <button key={x.id} className={x.lines.some((l) => l.id === cur) ? 'chip on' : 'chip'} onClick={() => {
             if (x.lines[0]) select(x.lines[0].id);
             setFollow(true);
@@ -270,7 +282,7 @@ function Learn({ t }: { t: Track }) {
       {hasSource && untimed > 0 && (
         <p className="muted small">{untimed === lines.length ? '這首還沒標時間，歌詞不會跟著音樂走，請自己往下滑。' : `還有 ${untimed} 句沒標時間，唱到那裡歌詞不會跟著走。`}<Link to={href('song', t.id, 'timing')}>標記時間</Link></p>
       )}
-      <div className={s.focus ? 'lyrics focus' : 'lyrics'}>
+      {guitar ? <ChartView m={m} cur={cur} onSelect={select} showRoman={s.showRoman} showZh={s.showZh} /> : <div className={s.focus ? 'lyrics focus' : 'lyrics'}>
         {m.sections.map((x) => {
           return (
             <section key={x.id} id={`sec-${x.id}`}>
@@ -285,7 +297,7 @@ function Learn({ t }: { t: Track }) {
             </section>
           );
         })}
-      </div>
+      </div>}
       {!follow && ps.playing && lines.some(hasTime) && <button className="btn primary follow-btn" onClick={() => { setFollow(true); scrollTo_(cur); }}>回到目前這句</button>}
       <PlayerBar track={t} sections={m.sections} currentId={cur} onStep={step} />
       {sheet && sheetChunk && <ChunkSheet track={t} lineId={sheet.lineId} index={sheet.i} chunk={sheetChunk} onClose={() => setSheet(null)} />}

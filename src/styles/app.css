@@ -163,6 +163,25 @@ details[open] summary::before { content: '－'; }
 .big-chunk .roman { font-size: 1.35rem; }
 .big-chunk .zh { font-size: 1.2rem; }
 
+/* 吉他譜：和弦用主色粗體放在字的正上方，和語塊顏色分開 */
+.chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.chart section { gap: .5rem; }
+.chord { color: var(--indigo); font: 700 1.05rem/1.3 var(--ui); white-space: nowrap; }
+.used { display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.chart .line { cursor: pointer; }
+.chart .line-main { padding: .4rem .5rem .5rem .6rem; }
+.chart .chunk { min-width: 0; }
+.chart .roman, .chart .zh { font-size: 1rem; }
+.piece { display: inline-grid; justify-items: start; }
+.piece .chord { min-height: 1.3em; padding-right: .35rem; }
+.piece .thai, .sung { line-height: 1.6; }
+.bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: .4rem; border-right: 1px solid var(--muted); }
+.bars span { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .3rem; padding: .3rem .5rem; border-left: 1px solid var(--muted); }
+.bars-line { white-space: pre-wrap; }
+.tab-lines { margin: 0; padding: .5rem 0; overflow-x: auto; font: .85rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.chart-editor textarea { font-size: 1.05rem; line-height: 1.9; }
+code { padding: .1rem .3rem; border-radius: 4px; background: var(--soft); font-family: var(--thai); }
+
 /* 影片不可蓋住歌詞：窄螢幕留在原位跟著頁面捲走，寬螢幕放在右側專用欄 */
 .yt { height: clamp(200px, 56.25vw, 216px); width: min(100%, 24rem); margin: 0 auto; background: var(--ink); }
 .yt iframe { display: block; width: 100%; height: 100%; border: 0; }

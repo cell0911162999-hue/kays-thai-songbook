@@ -65,6 +65,17 @@ export type Line = ChunkLine | PlainLine;
 
 export interface Section { id: string; title: string; label?: string; repeatOf?: string[]; lines: Line[] }
 
+/** at 是和弦落在這句的第幾個字元前面 */
+export interface ChordAt { at: number; chord: string }
+export type ChartRow =
+  | { kind: 'line'; lineId: string; text: string; chords: ChordAt[] }
+  | { kind: 'text'; text: string; chords: ChordAt[] }
+  | { kind: 'bars'; text: string }
+  | { kind: 'tab'; lines: string[] };
+export interface ChartSection { id: string; title: string; rows: ChartRow[] }
+/** 吉他譜有自己的段落順序，歌詞只引用教材的行，教材改了會跟著變 */
+export interface Chart { key?: string; capo?: number; tempo?: number; time?: string; shift?: number; sections: ChartSection[] }
+
 export type StoredStatus = 'partial' | 'draft' | 'reviewed';
 export type Status = 'none' | StoredStatus | 'timed';
 
@@ -83,6 +94,7 @@ export interface Material {
   /** 其他錄音的時間碼 */
   otherTimes?: Record<string, Record<string, { start: number | null; end: number | null }>>;
   sections: Section[];
+  chart?: Chart;
   updatedAt: number;
 }
 

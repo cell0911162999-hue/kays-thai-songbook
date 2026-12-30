@@ -252,18 +252,19 @@ export async function restoreSnapshot(id: string): Promise<void> {
 }
 
 export type Conflict = 'keep' | 'append' | 'replace';
-export const sameMaterial = (a: Material, b: Material): boolean => JSON.stringify([a.sections, a.status, a.notes]) === JSON.stringify([b.sections, b.status, b.notes]);
+export const sameMaterial = (a: Material, b: Material): boolean => JSON.stringify([a.sections, a.status, a.notes, a.chart]) === JSON.stringify([b.sections, b.status, b.notes, b.chart]);
 export const defaultConflict = (old: Material, inc: Material, kind: Parsed['kind']): Conflict =>
   sameMaterial(old, inc) ? 'keep' : kind === 'backup' ? (inc.updatedAt > old.updatedAt ? 'replace' : 'keep') : 'append';
 
 export function mergeMaterial(old: Material | undefined, inc: Material, how: Conflict): Material | null {
   if (!old) return inc;
   if (how === 'keep') return null;
-  if (how === 'replace') return inc;
+  if (how === 'replace') return { ...inc, chart: inc.chart ?? old.chart };
   const r = appendSections(old.sections, inc.sections);
-  if (!r.added) return null;
+  const chart = old.chart ?? inc.chart;
+  if (!r.added) return chart === old.chart ? null : { ...old, chart };
   const downgrade = old.status === 'reviewed' ? 'draft' : old.status;
-  return { ...old, sections: r.sections, status: inc.status === 'partial' ? 'partial' : downgrade };
+  return { ...old, chart, sections: r.sections, status: inc.status === 'partial' ? 'partial' : downgrade };
 }
 
 export async function applyImport(p: Parsed, choices: Record<string, Conflict>, keepTimes: boolean): Promise<void> {

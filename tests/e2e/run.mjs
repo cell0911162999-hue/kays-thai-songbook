@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.resolve(import.meta.dirname, '../..');
-const GROUPS = ['library', 'audio', 'backup', 'youtube'];
+const GROUPS = ['library', 'audio', 'backup', 'youtube', 'chart'];
 const group = process.argv[2];
 const PORT = 4317;
 if (!group) {
@@ -347,6 +347,37 @@ await test('離開歌曲會關掉影片；備份帶著影片連結與兩組時�
 await test('影片不能嵌入時說明原因', async () => {
   await p.addInitScript(() => { let v; Object.defineProperty(window, '__yt', { get: () => v, set: (x) => { v = x; v.fail = 150; } }); }); await p.reload(); await go(p, song(SATHU)); await p.getByText('不允許在其他網站播放').waitFor();
 });
+}
+if (group === 'chart') {
+  // 自創例句與隨意和弦，不是任何歌曲
+  const sheet = 'Key: G\nCapo 2\n\nIntro: | G | D/F# | Em7 | C |\ne|--0--3--|\nB|--1--0--|\n\n[主歌]\n[G]สวัส[D]ดี\n\nChorus\nEm    C\nขอบคุณ\n[G]ไปไหน [D]ไปตลาด\n[C]ฝนตก\n\nOutro\nG  D  x2\n';
+  await test('匯入譜的檔案，按一下就看到和弦、歌詞、前奏、尾奏', async () => {
+    await fixture(false); await go(p, song(SATHU)); await p.getByRole('link', { name: '吉他譜', exact: true }).click();
+    ok((await p.getByRole('textbox').inputValue()).includes('# 主歌\nสวัสดี'), '沒有先帶入歌詞'); ok(await btn(p, '儲存吉他譜').isDisabled(), '沒有和弦不該能存');
+    const f = path.join(tmp, 'sheet.txt'); fs.writeFileSync(f, sheet); await p.locator('input[type=file]').setInputFiles(f);
+    await p.getByText('3 句歌詞和教材對上了').waitFor(); await p.getByText('這 1 句和教材對不上').waitFor(); await p.getByText('教材裡有 1 句不在譜裡').waitFor(); await layout(p, '譜編輯');
+    await p.screenshot({ path: `${shots}/20-chart-edit.png` }); await btn(p, '儲存吉他譜').click(); await p.locator('.bars').waitFor();
+    await go(p, song(SATHU)); await p.getByRole('link', { name: '吉他譜', exact: true }).click();
+    eq(await p.locator('.chart .sec-title').allTextContents(), ['Intro', '主歌', 'Chorus', 'Outro']);
+    eq(await p.locator('.bars span').allTextContents(), ['G', 'D/F#', 'Em7', 'C']); ok((await p.locator('.tab-lines').textContent()).startsWith('e|--0--3--|'), '六線譜');
+    eq(await p.locator('.chart .line').first().locator('.piece').evaluateAll((e) => e.map((x) => [x.children[0].textContent, x.children[1].textContent])), [['G', 'สวัส'], ['D', 'ดี']]);
+    ok(await p.locator('.chart .line').first().getByText('sà-wàt-dii').isVisible(), '沒有拼音'); await layout(p, '吉他譜'); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/21-chart.png`, fullPage: true });
+  });
+  await test('移調會記住；320px 與桌面不溢出', async () => {
+    await btn(p, '升半音').click(); await btn(p, '升半音').click(); await p.locator('output', { hasText: '+2' }).waitFor(); eq(await p.locator('.bars span').allTextContents(), ['A', 'E/G#', 'F#m7', 'D']);
+    await p.reload(); await p.locator('.bars').waitFor(); eq(await p.locator('.used .chord').first().textContent(), 'A');
+    for (const w of [320, 390, 900, 1440]) { await p.setViewportSize({ width: w, height: 844 }); await layout(p, `吉他譜 ${w}`); }
+    await p.setViewportSize({ width: 390, height: 844 });
+  });
+  await test('重新編輯內容不變；移除可以；教材歌詞不受影響', async () => {
+    await p.getByRole('link', { name: '編輯吉他譜' }).click(); ok((await p.getByRole('textbox').inputValue()).includes('[G]สวัส[D]ดี'), '和弦沒寫回');
+    await btn(p, '儲存吉他譜').click(); await p.locator('.bars').waitFor(); eq(await p.locator('.chart .line').count(), 5);
+    await p.getByRole('link', { name: '編輯吉他譜' }).click(); await btn(p, '移除').click(); await p.getByText('吉他譜已移除').waitFor(); eq(await p.locator('.lyrics .line').count(), 5);
+  });
+  await test('還沒有教材的歌也能直接加譜', async () => {
+    await go(p, song(LIPTA)); await p.getByRole('link', { name: '加入吉他譜' }).click(); await p.getByLabel('吉他譜文字').fill(sheet); await btn(p, '儲存吉他譜').click();
+    await p.locator('.bars').waitFor(); eq(await p.locator('.chart .line').count(), 4); await go(p, song(LIPTA)); await p.locator('.lyrics .line').first().waitFor();
+  });
 }
 await test('整個過程沒有 JS 錯誤', async () => eq(problems, []));
 
