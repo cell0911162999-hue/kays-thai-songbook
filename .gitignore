@@ -1,0 +1,11 @@
+node_modules/
+dist/
+# 私人教材、開發指令原稿、內嵌教材的單檔預覽、備份與音訊都不可公開
+private/
+*.mp3
+*.m4a
+*.wav
+*.ogg
+kays-thai-songbook-backup-*.json
+kays-thai-songbook-material-*.json
+tests/e2e/shots/

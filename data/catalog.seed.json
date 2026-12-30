@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "source": "7 張使用者提供的 Spotify 歌單截圖；逐首對照 Spotify 目錄資料。非直接讀取私人歌單。",
+  "notes": "歌名、藝術家和版本由 Spotify 目錄核對。部分同名同歌手作品有單曲、專輯或合輯不同發行版本；已保留可辨識候選，不能保證所選曲目 ID 與私人歌單內完全一致。romanTitle 為學習用初稿，非官方歌名或專業校訂。合作曲目以主要演唱者歸類，LMSY 合併分類；完整合作演唱者保留供搜尋。僅有 metadata，沒有音訊或歌詞。",
+  "trackCount": 47,
+  "artistGroups": [
+    {
+      "artist": "Lipta",
+      "count": 7,
+      "trackIds": [
+        "4aMAa266XcIMVxP1jBLs0v",
+        "3VQmmWGcYj8UAr1mniuGm4",
+        "7b6fnnFEurhwq7E38VJBJP",
+        "6M39ZSJo6XNdEibO99WJXD",
+        "2pihrfMEK5O1JPSk1kdBoX",
+        "1Ahav39ImNRxDpeu24Iwh5",
+        "2oJt2FmPPCVZqqt2GHqzq0"
+      ]
+    },
+    {
+      "artist": "LMSY（Lookmhee & Sonya）",
+      "count": 6,
+      "trackIds": [
+        "3U9tNOxL98aQmEZzoWQjaV",
+        "4DMKLaXbruMqMbujrsOehU",
+        "0wre0kjhNbTYaIyXiaGmLJ",
+        "38T9WC512TSDrSsso4GkqG",
+        "41lCaBkC6LArNqOOU99KOy",
+        "7w2dS9z7CiDfbejjjCrh1y"
+      ]
+    },
+    {
+      "artist": "BOWKYLION",
+      "count": 5,
+      "trackIds": [
+        "6vn8nzgxByxZDKLmIKYAkn",
+        "4S0zJwuiJF9ImbGYUbGrNT",
+        "4Z1GFkiTi1gFjL8k8GChJe",
+        "4TKVN3H2T9qWF3tZknQcxs",
+        "1KfBku6wVWjD0sboOPRYwl"
+      ]
+    },
+    {
+      "artist": "PURPEECH",
+      "count": 4,
+      "trackIds": [
+        "4ntIPuXf6DpvrZExXrn5QA",
+        "72UBnP9Be8bZFgGTfm5rwU",
+        "4njC4CPPqAQZ5bo6eEjP0e",
+        "6NMeqDJYXScdDvwcvHJbwY"
+      ]
+    },
+    {
+      "artist": "ASIA7",
+      "count": 3,
+      "trackIds": [
+        "0pa70WIyVyI3DY4bcL2vZo",
+        "3tyMR3PR22Zl4arWBydCf2",
+        "2wyMhqD3UtR8Ucg59UZhZd"
+      ]
+    },
+    {
+      "artist": "Plastic Plastic",
+      "count": 3,
+      "trackIds": [
+        "6HYMWGMGSdUpE3BepLyCGb",
+        "1qStZ6waaOAa9zKzIjgdyu",
+        "4WPA2GCrsN4RzhLVrpzR7s"
+      ]
+    },
+    {
+      "artist": "Bow Maylada",
+      "count": 2,
+      "trackIds": [
+        "0GJHuhvKkuAnocAGNJvNw5",
+        "32QmhtvBdGRbgijNhpLlOu"
+      ]
+    },
+    {
+      "artist": "Ink Waruntorn",
+      "count": 2,
+      "trackIds": [
+        "6VLp0TwZt3N7NNmaKJIVos",
+        "61zg5CLiFypcHMe1DU7LSv"
+      ]
+    },
+    {
+      "artist": "Lingling Kwong（หลิงหลิง คอง）",
+      "count": 2,
+      "trackIds": [
+        "75H00hOZ6H9uaWmaqfacvd",
+        "1RoQ4rXuqDcRRD317ZzIuO"
+      ]
+    },
+    {
+      "artist": "SERIOUS BACON",
+      "count": 2,
+      "trackIds": [
+        "5FYxzI2IqHq12NCwVToqjS",
+        "2LtSM37UtPQnYDNrWyvSfg"
+      ]
+    },
+    {
+      "artist": "Ake Surachet",
+      "count": 1,
+      "trackIds": [
+        "3BQBEe8hQ5DoSTBjMprwL2"
+      ]
+    },
+    {
+      "artist": "Bow Panyanuch",
+      "count": 1,
+      "trackIds": [
+        "1Q9FVHIoJWwryUgYqf6z4T"
+      ]
+    },
+    {
+      "artist": "Cykko",
+      "count": 1,
+      "trackIds": [
+        "5UGDqroCcJJUjtz2etydKf"
+      ]
+    },
+    {
+      "artist": "DoubleBam",
+      "count": 1,
+      "trackIds": [
+        "3qeS00C5wugPEZ1HdM4T0Y"
+      ]
+    },
+    {
+      "artist": "Got Jakraphan",
+      "count": 1,
+      "trackIds": [
+        "1d0LbhBg2FDyW25jIYb35X"
+      ]
+    },
+    {
+      "artist": "Jane Yeh 叶芷妤",
+      "count": 1,
+      "trackIds": [
+        "0AUYpxJqJPUzciZJLTJdkz"
+      ]
+    },
+    {
+      "artist": "Kao Supassara",
+      "count": 1,
+      "trackIds": [
+        "6PGSFpVyKs3XhHF572wH2b"
+      ]
+    },
+    {
+      "artist": "NuNew",
+      "count": 1,
+      "trackIds": [
+        "3Gg2hfk9p4YschDqIVfSG2"
+      ]
+    },
+    {
+      "artist": "PiXXiE",
+      "count": 1,
+      "trackIds": [
+        "1tUzD8aO1QpS2TMR067sEM"
+      ]
+    },
+    {
+      "artist": "วรรธนา วีรยวรรธน",
+      "count": 1,
+      "trackIds": [
+        "02PoToJZby1VwkvxprizOa"
+      ]
+    },
+    {
+      "artist": "趙露思 Rosy",
+      "count": 1,
+      "trackIds": [
+        "6MGKFae3F3yspS2Fi1Pp3Y"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "playlistOrder": 1,
+      "spotifyTrackId": "0pa70WIyVyI3DY4bcL2vZo",
+      "title": "สาธุ (Sathu) [feat. ปลาย กนกพร]",
+      "displayTitle": "สาธุ (Sathu)",
+      "romanTitle": "sǎa-thú",
+      "artist": "ASIA7 & ปลาย กนกพร",
+      "artists": [
+        "ASIA7",
+        "ปลาย กนกพร"
+      ],
+      "artistGroup": "ASIA7",
+      "album": "DEEPMIND",
+      "spotifyUrl": "https://open.spotify.com/track/0pa70WIyVyI3DY4bcL2vZo",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 2,
+      "spotifyTrackId": "6vn8nzgxByxZDKLmIKYAkn",
+      "title": "ที่คั่นหนังสือ (Sometimes)",
+      "displayTitle": "ที่คั่นหนังสือ (Sometimes)",
+      "romanTitle": "tîi-khân nǎng-sǔe",
+      "artist": "BOWKYLION & NONT TANONT",
+      "artists": [
+        "BOWKYLION",
+        "NONT TANONT"
+      ],
+      "artistGroup": "BOWKYLION",
+      "album": "ที่คั่นหนังสือ (Sometimes)",
+      "spotifyUrl": "https://open.spotify.com/track/6vn8nzgxByxZDKLmIKYAkn",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 3,
+      "spotifyTrackId": "4S0zJwuiJF9ImbGYUbGrNT",
+      "title": "นาฬิกาทราย (sign)",
+      "displayTitle": "นาฬิกาทราย (sign)",
+      "romanTitle": "naa-lí-gaa saai",
+      "artist": "BOWKYLION",
+      "artists": [
+        "BOWKYLION"
+      ],
+      "artistGroup": "BOWKYLION",
+      "album": "นาฬิกาทราย (sign)",
+      "spotifyUrl": "https://open.spotify.com/track/4S0zJwuiJF9ImbGYUbGrNT",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "2N6anfSpBBfCIdpxhpzerX",
+          "album": "บางวันก็คิดได้ บางวันก็คิดถึง",
+          "spotifyUrl": "https://open.spotify.com/track/2N6anfSpBBfCIdpxhpzerX"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 4,
+      "spotifyTrackId": "3tyMR3PR22Zl4arWBydCf2",
+      "title": "ไม่แบ่งใคร (Mine)",
+      "displayTitle": "ไม่แบ่งใคร (Mine)",
+      "romanTitle": "mâi bàeng krai",
+      "artist": "ASIA7",
+      "artists": [
+        "ASIA7"
+      ],
+      "artistGroup": "ASIA7",
+      "album": "ไม่แบ่งใคร (Mine)",
+      "spotifyUrl": "https://open.spotify.com/track/3tyMR3PR22Zl4arWBydCf2",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 5,
+      "spotifyTrackId": "6VLp0TwZt3N7NNmaKJIVos",
+      "title": "สายตาหลอกกันไม่ได้",
+      "displayTitle": "สายตาหลอกกันไม่ได้",
+      "romanTitle": "sǎai-dtaa lòrk gan mâi dâai",
+      "artist": "Ink Waruntorn",
+      "artists": [
+        "Ink Waruntorn"
+      ],
+      "artistGroup": "Ink Waruntorn",
+      "album": "INK",
+      "spotifyUrl": "https://open.spotify.com/track/6VLp0TwZt3N7NNmaKJIVos",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 6,
+      "spotifyTrackId": "4Z1GFkiTi1gFjL8k8GChJe",
+      "title": "นาฬิกาทราย (sign) - SPECIAL VERSION",
+      "displayTitle": "นาฬิกาทราย (sign) - SPECIAL VERSION",
+      "romanTitle": "naa-lí-gaa saai",
+      "artist": "BOWKYLION & JOEY PHUWASIT",
+      "artists": [
+        "BOWKYLION",
+        "JOEY PHUWASIT"
+      ],
+      "artistGroup": "BOWKYLION",
+      "album": "นาฬิกาทราย (sign) [SPECIAL VERSION]",
+      "spotifyUrl": "https://open.spotify.com/track/4Z1GFkiTi1gFjL8k8GChJe",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 7,
+      "spotifyTrackId": "4TKVN3H2T9qWF3tZknQcxs",
+      "title": "สัมผัสรัก (Touch my heart) - From \"วาดฝันวันวิวาห์\"",
+      "displayTitle": "สัมผัสรัก (Touch my heart)",
+      "romanTitle": "sǎm-pàt rák",
+      "artist": "BOWKYLION",
+      "artists": [
+        "BOWKYLION"
+      ],
+      "artistGroup": "BOWKYLION",
+      "album": "สัมผัสรัก (Touch my heart) [From \"วาดฝันวันวิวาห์\"]",
+      "spotifyUrl": "https://open.spotify.com/track/4TKVN3H2T9qWF3tZknQcxs",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 8,
+      "spotifyTrackId": "1KfBku6wVWjD0sboOPRYwl",
+      "title": "บานปลาย (best wishes)",
+      "displayTitle": "บานปลาย (best wishes)",
+      "romanTitle": "baan-bplaai",
+      "artist": "BOWKYLION",
+      "artists": [
+        "BOWKYLION"
+      ],
+      "artistGroup": "BOWKYLION",
+      "album": "บานปลาย (best wishes)",
+      "spotifyUrl": "https://open.spotify.com/track/1KfBku6wVWjD0sboOPRYwl",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 9,
+      "spotifyTrackId": "2wyMhqD3UtR8Ucg59UZhZd",
+      "title": "Loop (ฉันจึงวนกลับมา)",
+      "displayTitle": "Loop (ฉันจึงวนกลับมา)",
+      "romanTitle": "chǎn jeung won glàp maa",
+      "artist": "ASIA7",
+      "artists": [
+        "ASIA7"
+      ],
+      "artistGroup": "ASIA7",
+      "album": "DEEPMIND",
+      "spotifyUrl": "https://open.spotify.com/track/2wyMhqD3UtR8Ucg59UZhZd",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "0KPwJv67axQ02t6gI2sw2X",
+          "album": "Loop (ฉันจึงวนกลับมา)",
+          "spotifyUrl": "https://open.spotify.com/track/0KPwJv67axQ02t6gI2sw2X"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 10,
+      "spotifyTrackId": "3qeS00C5wugPEZ1HdM4T0Y",
+      "title": "ไม่บอกก็รู้ว่ารัก - From \"ใจซ่อนรัก\"",
+      "displayTitle": "ไม่บอกก็รู้ว่ารัก",
+      "romanTitle": "mâi bòrk gôr rúu wâa rák",
+      "artist": "DoubleBam & MOBYE ",
+      "artists": [
+        "DoubleBam",
+        "MOBYE "
+      ],
+      "artistGroup": "DoubleBam",
+      "album": "ไม่บอกก็รู้ว่ารัก (From \"ใจซ่อนรัก\")",
+      "spotifyUrl": "https://open.spotify.com/track/3qeS00C5wugPEZ1HdM4T0Y",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 11,
+      "spotifyTrackId": "75H00hOZ6H9uaWmaqfacvd",
+      "title": "สุดท้ายฉันก็เจ็บ - From \"ใจซ่อนรัก\"",
+      "displayTitle": "สุดท้ายฉันก็เจ็บ",
+      "romanTitle": "sùt táai chǎn gôr jèp",
+      "artist": "หลิงหลิง คอง",
+      "artists": [
+        "หลิงหลิง คอง"
+      ],
+      "artistGroup": "Lingling Kwong（หลิงหลิง คอง）",
+      "album": "สุดท้ายฉันก็เจ็บ (From \"ใจซ่อนรัก\")",
+      "spotifyUrl": "https://open.spotify.com/track/75H00hOZ6H9uaWmaqfacvd",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 12,
+      "spotifyTrackId": "1RoQ4rXuqDcRRD317ZzIuO",
+      "title": "Moonlight - From \"เพียงเธอ Only You\"",
+      "displayTitle": "Moonlight",
+      "romanTitle": null,
+      "artist": "หลิงหลิง คอง",
+      "artists": [
+        "หลิงหลิง คอง"
+      ],
+      "artistGroup": "Lingling Kwong（หลิงหลิง คอง）",
+      "album": "Moonlight (From \"เพียงเธอ Only You\")",
+      "spotifyUrl": "https://open.spotify.com/track/1RoQ4rXuqDcRRD317ZzIuO",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 13,
+      "spotifyTrackId": "4ntIPuXf6DpvrZExXrn5QA",
+      "title": "กลัวว่าฉันจะไม่เสียใจ (Fear)",
+      "displayTitle": "กลัวว่าฉันจะไม่เสียใจ (Fear)",
+      "romanTitle": "glua wâa chǎn jà mâi sǐa-jai",
+      "artist": "PURPEECH",
+      "artists": [
+        "PURPEECH"
+      ],
+      "artistGroup": "PURPEECH",
+      "album": "กลัวว่าฉันจะไม่เสียใจ (Fear)",
+      "spotifyUrl": "https://open.spotify.com/track/4ntIPuXf6DpvrZExXrn5QA",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 14,
+      "spotifyTrackId": "0GJHuhvKkuAnocAGNJvNw5",
+      "title": "เเฟนผมน่ารัก",
+      "displayTitle": "แฟนผมน่ารัก",
+      "romanTitle": "faen pǒm nâa-rák",
+      "artist": "Bow Maylada & Lipta",
+      "artists": [
+        "Bow Maylada",
+        "Lipta"
+      ],
+      "artistGroup": "Bow Maylada",
+      "album": "เเฟนผมน่ารัก",
+      "spotifyUrl": "https://open.spotify.com/track/0GJHuhvKkuAnocAGNJvNw5",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 15,
+      "spotifyTrackId": "4aMAa266XcIMVxP1jBLs0v",
+      "title": "ขออนุญาตรัก",
+      "displayTitle": "ขออนุญาตรัก",
+      "romanTitle": "kǒr à-nú-yâat rák",
+      "artist": "Lipta & Ref PURPEECH",
+      "artists": [
+        "Lipta",
+        "Ref PURPEECH"
+      ],
+      "artistGroup": "Lipta",
+      "album": "ขออนุญาตรัก",
+      "spotifyUrl": "https://open.spotify.com/track/4aMAa266XcIMVxP1jBLs0v",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "0mNnevAFBIKUNPhok9qcTf",
+          "album": "GEN SAD",
+          "spotifyUrl": "https://open.spotify.com/track/0mNnevAFBIKUNPhok9qcTf"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 16,
+      "spotifyTrackId": "3VQmmWGcYj8UAr1mniuGm4",
+      "title": "ยัง - Acoustic Session 2023",
+      "displayTitle": "ยัง - Acoustic Session 2023",
+      "romanTitle": "yang",
+      "artist": "Lipta & guncharlie",
+      "artists": [
+        "Lipta",
+        "guncharlie"
+      ],
+      "artistGroup": "Lipta",
+      "album": "Lipta 2 pieces (Acoustic Session 2023)",
+      "spotifyUrl": "https://open.spotify.com/track/3VQmmWGcYj8UAr1mniuGm4",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 17,
+      "spotifyTrackId": "7b6fnnFEurhwq7E38VJBJP",
+      "title": "อยู่ได้แล้ว",
+      "displayTitle": "อยู่ได้แล้ว",
+      "romanTitle": "yùu dâai láew",
+      "artist": "Lipta & Mirrr",
+      "artists": [
+        "Lipta",
+        "Mirrr"
+      ],
+      "artistGroup": "Lipta",
+      "album": "ตึกโป๊ะ",
+      "spotifyUrl": "https://open.spotify.com/track/7b6fnnFEurhwq7E38VJBJP",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "2AdBbeVaEdW731a3FXJAJC",
+          "album": "อยู่ได้แล้ว",
+          "spotifyUrl": "https://open.spotify.com/track/2AdBbeVaEdW731a3FXJAJC"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 18,
+      "spotifyTrackId": "6M39ZSJo6XNdEibO99WJXD",
+      "title": "ปฏิเสธไม่ไหว",
+      "displayTitle": "ปฏิเสธไม่ไหว",
+      "romanTitle": "bpà-dtì-sèet mâi wǎi",
+      "artist": "Lipta & No One Else",
+      "artists": [
+        "Lipta",
+        "No One Else"
+      ],
+      "artistGroup": "Lipta",
+      "album": "ตึกโป๊ะ",
+      "spotifyUrl": "https://open.spotify.com/track/6M39ZSJo6XNdEibO99WJXD",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "6V8vXABxi58ulQK09vnTCq",
+          "album": "ปฏิเสธไม่ไหว",
+          "spotifyUrl": "https://open.spotify.com/track/6V8vXABxi58ulQK09vnTCq"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 19,
+      "spotifyTrackId": "2pihrfMEK5O1JPSk1kdBoX",
+      "title": "คิดถึงแต่ทำอะไรไม่ได้",
+      "displayTitle": "คิดถึงแต่ทำอะไรไม่ได้",
+      "romanTitle": "kít-tǔeng dtàe tam à-rai mâi dâai",
+      "artist": "Lipta & guncharlie & Saran",
+      "artists": [
+        "Lipta",
+        "guncharlie",
+        "Saran"
+      ],
+      "artistGroup": "Lipta",
+      "album": "ตึกโป๊ะ",
+      "spotifyUrl": "https://open.spotify.com/track/2pihrfMEK5O1JPSk1kdBoX",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 20,
+      "spotifyTrackId": "72UBnP9Be8bZFgGTfm5rwU",
+      "title": "รักรออยู่ไม่ไกล",
+      "displayTitle": "รักรออยู่ไม่ไกล",
+      "romanTitle": "rák ror yùu mâi glai",
+      "artist": "PURPEECH",
+      "artists": [
+        "PURPEECH"
+      ],
+      "artistGroup": "PURPEECH",
+      "album": "รักรออยู่ไม่ไกล",
+      "spotifyUrl": "https://open.spotify.com/track/72UBnP9Be8bZFgGTfm5rwU",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 21,
+      "spotifyTrackId": "4njC4CPPqAQZ5bo6eEjP0e",
+      "title": "หากจะเพียงขอ (Sincare)",
+      "displayTitle": "หากจะเพียงขอ (Sincare)",
+      "romanTitle": "hàak jà piang kǒr",
+      "artist": "PURPEECH",
+      "artists": [
+        "PURPEECH"
+      ],
+      "artistGroup": "PURPEECH",
+      "album": "PurfectPeech",
+      "spotifyUrl": "https://open.spotify.com/track/4njC4CPPqAQZ5bo6eEjP0e",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 22,
+      "spotifyTrackId": "6HYMWGMGSdUpE3BepLyCGb",
+      "title": "คลื่น (Frequency)",
+      "displayTitle": "คลื่น (Frequency)",
+      "romanTitle": "khlûen",
+      "artist": "Plastic Plastic",
+      "artists": [
+        "Plastic Plastic"
+      ],
+      "artistGroup": "Plastic Plastic",
+      "album": "Alive",
+      "spotifyUrl": "https://open.spotify.com/track/6HYMWGMGSdUpE3BepLyCGb",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "0UzT03sTvmVLaxrgBTtJM8",
+          "album": "คลื่น (Frequency)",
+          "spotifyUrl": "https://open.spotify.com/track/0UzT03sTvmVLaxrgBTtJM8"
+        }
+      ],
+      "learningStatus": "existing learning material",
+      "learningMaterialId": "same-frequency"
+    },
+    {
+      "playlistOrder": 23,
+      "spotifyTrackId": "1Ahav39ImNRxDpeu24Iwh5",
+      "title": "Take you to the moon - Live",
+      "displayTitle": "Take you to the moon - Live",
+      "romanTitle": null,
+      "artist": "Lipta & James Alyn",
+      "artists": [
+        "Lipta",
+        "James Alyn"
+      ],
+      "artistGroup": "Lipta",
+      "album": "Take you to the moon (Live)",
+      "spotifyUrl": "https://open.spotify.com/track/1Ahav39ImNRxDpeu24Iwh5",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 24,
+      "spotifyTrackId": "6NMeqDJYXScdDvwcvHJbwY",
+      "title": "กลัวว่าฉันจะไม่เสียใจ - Live Session",
+      "displayTitle": "กลัวว่าฉันจะไม่เสียใจ - Live Session",
+      "romanTitle": "glua wâa chǎn jà mâi sǐa-jai",
+      "artist": "PURPEECH & Lipta",
+      "artists": [
+        "PURPEECH",
+        "Lipta"
+      ],
+      "artistGroup": "PURPEECH",
+      "album": "กลัวว่าฉันจะไม่เสียใจ (Live Session)",
+      "spotifyUrl": "https://open.spotify.com/track/6NMeqDJYXScdDvwcvHJbwY",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 25,
+      "spotifyTrackId": "02PoToJZby1VwkvxprizOa",
+      "title": "D/M/Y",
+      "displayTitle": "D/M/Y",
+      "romanTitle": null,
+      "artist": "วรรธนา วีรยวรรธน",
+      "artists": [
+        "วรรธนา วีรยวรรธน"
+      ],
+      "artistGroup": "วรรธนา วีรยวรรธน",
+      "album": "Ticket To The Moon",
+      "spotifyUrl": "https://open.spotify.com/track/02PoToJZby1VwkvxprizOa",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 26,
+      "spotifyTrackId": "5FYxzI2IqHq12NCwVToqjS",
+      "title": "เมื่อได้พบเธอ",
+      "displayTitle": "เมื่อได้พบเธอ",
+      "romanTitle": "mûea dâai póp ter",
+      "artist": "SERIOUS BACON",
+      "artists": [
+        "SERIOUS BACON"
+      ],
+      "artistGroup": "SERIOUS BACON",
+      "album": "เมื่อได้พบเธอ",
+      "spotifyUrl": "https://open.spotify.com/track/5FYxzI2IqHq12NCwVToqjS",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 27,
+      "spotifyTrackId": "1tUzD8aO1QpS2TMR067sEM",
+      "title": "ไม่ได้ก็ไม่เอา (Whatever)",
+      "displayTitle": "ไม่ได้ก็ไม่เอา (Whatever)",
+      "romanTitle": "mâi dâai gôr mâi ao",
+      "artist": "PiXXiE & Zom Marie",
+      "artists": [
+        "PiXXiE",
+        "Zom Marie"
+      ],
+      "artistGroup": "PiXXiE",
+      "album": "BLOOM",
+      "spotifyUrl": "https://open.spotify.com/track/1tUzD8aO1QpS2TMR067sEM",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "0FkVIuAPoh0TcvKhJ1bhpX",
+          "album": "ไม่ได้ก็ไม่เอา (Whatever)",
+          "spotifyUrl": "https://open.spotify.com/track/0FkVIuAPoh0TcvKhJ1bhpX"
+        }
+      ],
+      "learningStatus": "related medley material",
+      "relatedLearningMaterialId": "whatever-medley",
+      "learningNote": "保留泰語原曲及中泰組曲教材為不同版本，不共用時間軸。"
+    },
+    {
+      "playlistOrder": 28,
+      "spotifyTrackId": "6MGKFae3F3yspS2Fi1Pp3Y",
+      "title": "You Are My Light",
+      "displayTitle": "You Are My Light",
+      "romanTitle": null,
+      "artist": "赵露思 Rosy",
+      "artists": [
+        "赵露思 Rosy"
+      ],
+      "artistGroup": "趙露思 Rosy",
+      "album": "You Are My Light",
+      "spotifyUrl": "https://open.spotify.com/track/6MGKFae3F3yspS2Fi1Pp3Y",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 29,
+      "spotifyTrackId": "3Gg2hfk9p4YschDqIVfSG2",
+      "title": "จนนิรันดร์ (Forever)",
+      "displayTitle": "จนนิรันดร์ (Forever)",
+      "romanTitle": "jon ní-ran",
+      "artist": "NuNew",
+      "artists": [
+        "NuNew"
+      ],
+      "artistGroup": "NuNew",
+      "album": "จนนิรันดร์ (Forever)",
+      "spotifyUrl": "https://open.spotify.com/track/3Gg2hfk9p4YschDqIVfSG2",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 30,
+      "spotifyTrackId": "6PGSFpVyKs3XhHF572wH2b",
+      "title": "ออกแบบรัก (Love Design) - From รับ(รัก)ออกแบบ",
+      "displayTitle": "ออกแบบรัก (Love Design)",
+      "romanTitle": "òrk-bàep rák",
+      "artist": "Kao Supassara & Jane Yeh 叶芷妤",
+      "artists": [
+        "Kao Supassara",
+        "Jane Yeh 叶芷妤"
+      ],
+      "artistGroup": "Kao Supassara",
+      "album": "ออกแบบรัก (Love Design) [From รับ(รัก)ออกแบบ]",
+      "spotifyUrl": "https://open.spotify.com/track/6PGSFpVyKs3XhHF572wH2b",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 31,
+      "spotifyTrackId": "0AUYpxJqJPUzciZJLTJdkz",
+      "title": "Loving You - From รับ รัก ออกแบบ Love Design",
+      "displayTitle": "Loving You",
+      "romanTitle": null,
+      "artist": "Jane Yeh 叶芷妤",
+      "artists": [
+        "Jane Yeh 叶芷妤"
+      ],
+      "artistGroup": "Jane Yeh 叶芷妤",
+      "album": "Loving You (From รับ รัก ออกแบบ Love Design)",
+      "spotifyUrl": "https://open.spotify.com/track/0AUYpxJqJPUzciZJLTJdkz",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 32,
+      "spotifyTrackId": "1qStZ6waaOAa9zKzIjgdyu",
+      "title": "love is growing",
+      "displayTitle": "love is growing",
+      "romanTitle": null,
+      "artist": "Plastic Plastic",
+      "artists": [
+        "Plastic Plastic"
+      ],
+      "artistGroup": "Plastic Plastic",
+      "album": "Alive",
+      "spotifyUrl": "https://open.spotify.com/track/1qStZ6waaOAa9zKzIjgdyu",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "5ocprrdU2MAVbe2D7GbaHw",
+          "album": "love is growing",
+          "spotifyUrl": "https://open.spotify.com/track/5ocprrdU2MAVbe2D7GbaHw"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 33,
+      "spotifyTrackId": "4WPA2GCrsN4RzhLVrpzR7s",
+      "title": "ฮัม",
+      "displayTitle": "ฮัม",
+      "romanTitle": "ham",
+      "artist": "Plastic Plastic",
+      "artists": [
+        "Plastic Plastic"
+      ],
+      "artistGroup": "Plastic Plastic",
+      "album": "ฮัม",
+      "spotifyUrl": "https://open.spotify.com/track/4WPA2GCrsN4RzhLVrpzR7s",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "5BrEDSSKoem5pYPihOfUIn",
+          "album": "Mojito",
+          "spotifyUrl": "https://open.spotify.com/track/5BrEDSSKoem5pYPihOfUIn"
+        },
+        {
+          "spotifyTrackId": "2avFjXB0yz2CqkZCwtWz9L",
+          "album": "เปิดโหมดเพลงรัก",
+          "spotifyUrl": "https://open.spotify.com/track/2avFjXB0yz2CqkZCwtWz9L"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 34,
+      "spotifyTrackId": "2LtSM37UtPQnYDNrWyvSfg",
+      "title": "เผื่อเราไม่ต้องลาจากกัน (Crossroads)",
+      "displayTitle": "เผื่อเราไม่ต้องลาจากกัน (Crossroads)",
+      "romanTitle": "pǔea rao mâi dtông laa jàak gan",
+      "artist": "SERIOUS BACON & PURPEECH",
+      "artists": [
+        "SERIOUS BACON",
+        "PURPEECH"
+      ],
+      "artistGroup": "SERIOUS BACON",
+      "album": "เผื่อเราไม่ต้องลาจากกัน (Crossroads)",
+      "spotifyUrl": "https://open.spotify.com/track/2LtSM37UtPQnYDNrWyvSfg",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 35,
+      "spotifyTrackId": "1Q9FVHIoJWwryUgYqf6z4T",
+      "title": "เหมือนข้าวเหนียวมะม่วง (Mango Sticky Rice)",
+      "displayTitle": "เหมือนข้าวเหนียวมะม่วง (Mango Sticky Rice)",
+      "romanTitle": "mǔean khâao nǐao má-mûang",
+      "artist": "Bow Panyanuch",
+      "artists": [
+        "Bow Panyanuch"
+      ],
+      "artistGroup": "Bow Panyanuch",
+      "album": "เหมือนข้าวเหนียวมะม่วง (Mango Sticky Rice)",
+      "spotifyUrl": "https://open.spotify.com/track/1Q9FVHIoJWwryUgYqf6z4T",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 36,
+      "spotifyTrackId": "5UGDqroCcJJUjtz2etydKf",
+      "title": "ถ้าบอกว่าฉันไม่ใช่คนไทย",
+      "displayTitle": "ถ้าบอกว่าฉันไม่ใช่คนไทย",
+      "romanTitle": "tâa bòrk wâa chǎn mâi châi kon tai",
+      "artist": "Cykko",
+      "artists": [
+        "Cykko"
+      ],
+      "artistGroup": "Cykko",
+      "album": "ถ้าบอกว่าฉันไม่ใช่คนไทย",
+      "spotifyUrl": "https://open.spotify.com/track/5UGDqroCcJJUjtz2etydKf",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 37,
+      "spotifyTrackId": "3BQBEe8hQ5DoSTBjMprwL2",
+      "title": "ที่รัก (เธอ)",
+      "displayTitle": "ที่รัก (เธอ)",
+      "romanTitle": "tîi-rák (ter)",
+      "artist": "Ake Surachet",
+      "artists": [
+        "Ake Surachet"
+      ],
+      "artistGroup": "Ake Surachet",
+      "album": "เพลงที่รัก",
+      "spotifyUrl": "https://open.spotify.com/track/3BQBEe8hQ5DoSTBjMprwL2",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "33jpEiJpKuw303NjhfBWxa",
+          "album": "ชอบอยู่ รู้ยัง",
+          "spotifyUrl": "https://open.spotify.com/track/33jpEiJpKuw303NjhfBWxa"
+        },
+        {
+          "spotifyTrackId": "5J3puaS7YSA7efnfgPn335",
+          "album": "จิบกาแฟยามเช้า",
+          "spotifyUrl": "https://open.spotify.com/track/5J3puaS7YSA7efnfgPn335"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 38,
+      "spotifyTrackId": "61zg5CLiFypcHMe1DU7LSv",
+      "title": "เล่าให้ฟังได้นะ - Breakfast Version",
+      "displayTitle": "เล่าให้ฟังได้นะ - Breakfast Version",
+      "romanTitle": "lâo hâi fang dâai ná",
+      "artist": "Ink Waruntorn & SERIOUS BACON",
+      "artists": [
+        "Ink Waruntorn",
+        "SERIOUS BACON"
+      ],
+      "artistGroup": "Ink Waruntorn",
+      "album": "เล่าให้ฟังได้นะ (Breakfast Version)",
+      "spotifyUrl": "https://open.spotify.com/track/61zg5CLiFypcHMe1DU7LSv",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 39,
+      "spotifyTrackId": "32QmhtvBdGRbgijNhpLlOu",
+      "title": "แนะนำให้เป็นแฟนเรา",
+      "displayTitle": "แนะนำให้เป็นแฟนเรา",
+      "romanTitle": "náe-nam hâi bpen faen rao",
+      "artist": "Bow Maylada & GUYGEEGEE",
+      "artists": [
+        "Bow Maylada",
+        "GUYGEEGEE"
+      ],
+      "artistGroup": "Bow Maylada",
+      "album": "แนะนำให้เป็นแฟนเรา",
+      "spotifyUrl": "https://open.spotify.com/track/32QmhtvBdGRbgijNhpLlOu",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 40,
+      "spotifyTrackId": "3U9tNOxL98aQmEZzoWQjaV",
+      "title": "อย่างที่ฉันนั้นเป็นของเธอ (I'm Yours) - From \"Affair รักเล่นกล\"",
+      "displayTitle": "อย่างที่ฉันนั้นเป็นของเธอ (I'm Yours)",
+      "romanTitle": "yàang tîi chǎn nán bpen kǒong ter",
+      "artist": "Sonya Saranphat & Lookmhee Punyapat",
+      "artists": [
+        "Sonya Saranphat",
+        "Lookmhee Punyapat"
+      ],
+      "artistGroup": "LMSY（Lookmhee & Sonya）",
+      "album": "อย่างที่ฉันนั้นเป็นของเธอ (I'm Yours) [From \"Affair รักเล่นกล\"]",
+      "spotifyUrl": "https://open.spotify.com/track/3U9tNOxL98aQmEZzoWQjaV",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "08cjpkW5pMXddNlt9fPp1M",
+          "album": "LOOKMHEE x SONYA",
+          "spotifyUrl": "https://open.spotify.com/track/08cjpkW5pMXddNlt9fPp1M"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 41,
+      "spotifyTrackId": "4DMKLaXbruMqMbujrsOehU",
+      "title": "ดีพอกับใจ (JUST RIGHT) - FROM \"คุณแฟนบ้านนอก HOMETOWN ROMANCE\"",
+      "displayTitle": "ดีพอกับใจ (JUST RIGHT)",
+      "romanTitle": "dii por gàp jai",
+      "artist": "Lookmhee Punyapat & Sonya Saranphat",
+      "artists": [
+        "Lookmhee Punyapat",
+        "Sonya Saranphat"
+      ],
+      "artistGroup": "LMSY（Lookmhee & Sonya）",
+      "album": "ดีพอกับใจ (JUST RIGHT) [FROM \"คุณแฟนบ้านนอก HOMETOWN ROMANCE\"]",
+      "spotifyUrl": "https://open.spotify.com/track/4DMKLaXbruMqMbujrsOehU",
+      "matchStatus": "user-shared track ID confirmed",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "2QUCMKQ6JIgDBhuoSEs8Ud",
+          "album": "LOOKMHEE x SONYA",
+          "spotifyUrl": "https://open.spotify.com/track/2QUCMKQ6JIgDBhuoSEs8Ud"
+        }
+      ],
+      "learningStatus": "existing learning material",
+      "learningMaterialId": "just-right"
+    },
+    {
+      "playlistOrder": 42,
+      "spotifyTrackId": "1d0LbhBg2FDyW25jIYb35X",
+      "title": "สาวสวนแตง",
+      "displayTitle": "สาวสวนแตง",
+      "romanTitle": "sǎao sǔan dtaeng",
+      "artist": "Got Jakraphan",
+      "artists": [
+        "Got Jakraphan"
+      ],
+      "artistGroup": "Got Jakraphan",
+      "album": "แม่ไม้เพลงไทย ก๊อต จักรพรรณ์ อาบครบุรี",
+      "spotifyUrl": "https://open.spotify.com/track/1d0LbhBg2FDyW25jIYb35X",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "6LVyU2ZCMzLwc7Wi5hEYCo",
+          "album": "ก๊อต จักรพรรณ์ \"มนต์เพลงสุรพล\" 1",
+          "spotifyUrl": "https://open.spotify.com/track/6LVyU2ZCMzLwc7Wi5hEYCo"
+        },
+        {
+          "spotifyTrackId": "1CBHbBEOjipVKH4vnBVL2i",
+          "album": "๔๓ ปี ที่คิดถึง สุรพล สมบัติเจริญ ชุดที่ ๑",
+          "spotifyUrl": "https://open.spotify.com/track/1CBHbBEOjipVKH4vnBVL2i"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 43,
+      "spotifyTrackId": "0wre0kjhNbTYaIyXiaGmLJ",
+      "title": "อย่า อย่า อย่า (DON'T TOUCH) - FROM \"คุณแฟนบ้านนอก HOMETOWN ROMANCE\" ORIGINAL SOUND TRACK",
+      "displayTitle": "อย่า อย่า อย่า (DON'T TOUCH)",
+      "romanTitle": "yàa yàa yàa",
+      "artist": "Lookmhee Punyapat & Sonya Saranphat",
+      "artists": [
+        "Lookmhee Punyapat",
+        "Sonya Saranphat"
+      ],
+      "artistGroup": "LMSY（Lookmhee & Sonya）",
+      "album": "อย่า อย่า อย่า (DON'T TOUCH) [FROM \"คุณแฟนบ้านนอก HOMETOWN ROMANCE\" ORIGINAL SOUND TRACK]",
+      "spotifyUrl": "https://open.spotify.com/track/0wre0kjhNbTYaIyXiaGmLJ",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "2IspMRnPhO55pTKW5KZL6L",
+          "album": "LOOKMHEE x SONYA",
+          "spotifyUrl": "https://open.spotify.com/track/2IspMRnPhO55pTKW5KZL6L"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 44,
+      "spotifyTrackId": "2oJt2FmPPCVZqqt2GHqzq0",
+      "title": "มีแฟนได้แล้ว",
+      "displayTitle": "มีแฟนได้แล้ว",
+      "romanTitle": "mii faen dâai láew",
+      "artist": "Lipta & Bow Maylada",
+      "artists": [
+        "Lipta",
+        "Bow Maylada"
+      ],
+      "artistGroup": "Lipta",
+      "album": "GEN SAD",
+      "spotifyUrl": "https://open.spotify.com/track/2oJt2FmPPCVZqqt2GHqzq0",
+      "matchStatus": "title, artist and visible version matched",
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 45,
+      "spotifyTrackId": "38T9WC512TSDrSsso4GkqG",
+      "title": "แค่รักก็มากพอ - FROM \"HARMONY SECRET ดีลลับฉบับเล่นเล่ห์\"",
+      "displayTitle": "แค่รักก็มากพอ",
+      "romanTitle": "khâe rák gôr mâak por",
+      "artist": "Lookmhee Punyapat & Sonya Saranphat",
+      "artists": [
+        "Lookmhee Punyapat",
+        "Sonya Saranphat"
+      ],
+      "artistGroup": "LMSY（Lookmhee & Sonya）",
+      "album": "แค่รักก็มากพอ (FROM \"HARMONY SECRET ดีลลับฉบับเล่นเล่ห์\")",
+      "spotifyUrl": "https://open.spotify.com/track/38T9WC512TSDrSsso4GkqG",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "744pMIO0Y7Tpi3dXuAxPJE",
+          "album": "LOOKMHEE x SONYA",
+          "spotifyUrl": "https://open.spotify.com/track/744pMIO0Y7Tpi3dXuAxPJE"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 46,
+      "spotifyTrackId": "41lCaBkC6LArNqOOU99KOy",
+      "title": "SECRET DEAL - FROM \"HARMONY SECRET ดีลลับฉบับเล่นเล่ห์\"",
+      "displayTitle": "SECRET DEAL",
+      "romanTitle": null,
+      "artist": "Lookmhee Punyapat & Sonya Saranphat",
+      "artists": [
+        "Lookmhee Punyapat",
+        "Sonya Saranphat"
+      ],
+      "artistGroup": "LMSY（Lookmhee & Sonya）",
+      "album": "SECRET DEAL (FROM \"HARMONY SECRET ดีลลับฉบับเล่นเล่ห์\")",
+      "spotifyUrl": "https://open.spotify.com/track/41lCaBkC6LArNqOOU99KOy",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "0v8TlSyPqucdEB3dVgufML",
+          "album": "LOOKMHEE x SONYA",
+          "spotifyUrl": "https://open.spotify.com/track/0v8TlSyPqucdEB3dVgufML"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    },
+    {
+      "playlistOrder": 47,
+      "spotifyTrackId": "7w2dS9z7CiDfbejjjCrh1y",
+      "title": "ONLY WE KNOW - FROM \"HARMONY SECRET ดีลลับฉบับเล่นเล่ห์ \"",
+      "displayTitle": "ONLY WE KNOW",
+      "romanTitle": null,
+      "artist": "Lookmhee Punyapat & Sonya Saranphat",
+      "artists": [
+        "Lookmhee Punyapat",
+        "Sonya Saranphat"
+      ],
+      "artistGroup": "LMSY（Lookmhee & Sonya）",
+      "album": "ONLY WE KNOW (FROM \"HARMONY SECRET ดีลลับฉบับเล่นเล่ห์ \")",
+      "spotifyUrl": "https://open.spotify.com/track/7w2dS9z7CiDfbejjjCrh1y",
+      "matchStatus": "title and artist matched; alternate release exists",
+      "alternateReleases": [
+        {
+          "spotifyTrackId": "5sfJM0O9usmsKABu33fRGT",
+          "album": "LOOKMHEE x SONYA",
+          "spotifyUrl": "https://open.spotify.com/track/5sfJM0O9usmsKABu33fRGT"
+        }
+      ],
+      "learningStatus": "not yet prepared"
+    }
+  ]
+}
