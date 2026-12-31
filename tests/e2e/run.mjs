@@ -385,6 +385,15 @@ if (group === 'chart') {
     await p.reload(); await p.locator('.used', { hasText: 'C#m7' }).waitFor(); await btn(p, '簡易版').click(); await p.locator('output', { hasText: '+1' }).waitFor();
     await p.getByRole('link', { name: '編輯吉他譜' }).click(); await btn(p, '移除').click(); await p.getByText('吉他譜已移除').waitFor();
   });
+  await test('匯出 PDF：歌詞和兩份譜、深色模式也是白紙、不含按鈕', async () => {
+    await go(p, song(SATHU, 'chords')); await p.getByLabel('吉他譜文字').fill('=== 簡易版 ===\nC = x32010\n# Intro\n| C | G |\n# 主歌\n[C]สวัสดี\n=== 原版 ===\nC#m7 = x46454\n# 主歌\n[C#m7]สวัสดี'); await btn(p, '儲存吉他譜').click(); await p.locator('.bars').waitFor();
+    await p.evaluate(() => { window.printed = 0; window.print = () => { window.printed++; }; });
+    await btn(p, '原版').click(); await p.getByRole('link', { name: '匯出 PDF' }).click(); await p.locator('.paper', { hasText: 'C#m7' }).waitFor(); await btn(p, '吉他譜：簡易版').click(); await p.locator('.paper .bars').waitFor(); await layout(p, '列印譜');
+    await btn(p, '歌詞').click(); eq(await p.locator('.paper .line').count(), 5); eq(await p.title(), 'สาธุ (Sathu) 歌詞'); await btn(p, '拼音').click(); eq(await p.locator('.paper .roman').count(), 0); await btn(p, '拼音').click(); await btn(p, '兩欄省紙').click(); await btn(p, '大字').click(); await layout(p, '列印歌詞');
+    await btn(p, '列印或存成 PDF').click(); eq(await p.evaluate(() => window.printed), 1);
+    await p.emulateMedia({ media: 'print', colorScheme: 'dark' }); eq(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)'); ok(!await btn(p, '列印或存成 PDF').isVisible(), '按鈕會印出來'); ok(!await p.locator('.bar').isVisible(), '標題列會印出來'); await p.emulateMedia({ media: null, colorScheme: 'light' });
+    await go(p, song(SATHU)); eq(await p.title(), "Kay's Thai Songbook");
+  });
   await test('還沒有教材的歌也能直接加譜', async () => {
     await go(p, song(LIPTA)); await p.getByRole('link', { name: '加入吉他譜' }).click(); await p.getByLabel('吉他譜文字').fill(sheet); await btn(p, '儲存吉他譜').click();
     await p.locator('.bars').waitFor(); eq(await p.locator('.chart .line').count(), 4); await go(p, song(LIPTA)); await p.locator('.lyrics .line').first().waitFor();

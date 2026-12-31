@@ -275,6 +275,43 @@ html:has(.timing) { scroll-padding: .5rem 0 18.5rem; }
 .toast { padding: .6rem 1.1rem; border-radius: 8px; background: var(--ink); color: var(--ground); box-shadow: 0 4px 18px rgb(12 20 40 / .25); }
 .toast.bad { background: var(--bad); color: var(--ground); }
 
+/* 列印：紙永遠是白底深字，深色模式也一樣 */
+.print-options { display: grid; gap: .8rem; }
+.paper { color-scheme: light; -webkit-print-color-adjust: exact; print-color-adjust: exact; --ground: #fff; --surface: #fff; --soft: #f4f5f7; --ink: #1a1d24; --muted: #5d6470; --line: #e1e4e9; --indigo: #1f3a6e;
+  --k0: #2363ad; --k1: #087e71; --k2: #7048b6; --k3: #a63d74; --k4: #ad5b16;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: .5rem; padding: 1.2rem 1rem; background: #fff; color: var(--ink); border: 1px solid var(--line); font-size: 14px; }
+.paper header { display: grid; gap: .1rem; border-bottom: 1px solid var(--ink); padding-bottom: .6rem; }
+.paper h1 { font: 600 1.5em/1.6 var(--thai); }
+.paper .sec-title { font-size: 1em; break-after: avoid; }
+.paper-body section { display: block; margin-bottom: 1.1em; }
+.paper .line, .paper .line-main { display: block; padding: 0; border: 0; cursor: auto; }
+.paper .line { margin-top: .55em; break-inside: avoid; }
+.paper .chunks { gap: .25em .8em; }
+.paper .chunk { min-width: 0; border-bottom-width: 1px; padding-bottom: 1px; }
+.paper .thai { font-size: 1.35em; line-height: 1.6; }
+.paper .chunk .roman, .paper .chunk .zh { font-size: 1em; line-height: 1.4; }
+.paper .plain { font-size: 1.1em; line-height: 1.6; }
+.paper .full { border: 0; margin: 0; padding: .1em 0 0; }
+.paper .chord { font-size: 1.05em; }
+.paper .piece > :first-child { height: 1.35em; line-height: 1.35em; }
+.paper .used { flex-wrap: wrap; overflow: visible; margin-top: .4rem; }
+.paper .bars, .paper .bars-line, .paper .tab-lines { break-inside: avoid; margin-top: .4em; }
+.paper .bars span { min-height: 2em; }
+.paper .tab-lines { overflow: visible; }
+.paper.two { font-size: 12px; }
+.paper.two .paper-body { columns: 2; column-gap: 2em; }
+.paper.large { font-size: 17px; }
+.paper.two.large { font-size: 14px; }
+.paper-body p.muted { break-after: avoid; }
+@page { margin: 14mm 13mm; }
+@media print {
+  html, body { background: #fff; }
+  .bar, .print-options, .player, .toast-wrap, .banner { display: none !important; }
+  .page { display: block; max-width: none; padding: 0 !important; }
+  .paper { display: block; margin: 0; padding: 0; border: 0; }
+  .paper header { margin-bottom: 1em; }
+}
+
 @media (max-width: 359px) {
   .ext svg { display: none; }
   .ctl { min-width: 46px; }

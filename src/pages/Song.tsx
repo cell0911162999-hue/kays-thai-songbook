@@ -12,6 +12,7 @@ import { MaterialEditor } from '../components/MaterialEditor';
 import { ChartEditor, ChartView } from '../components/GuitarChart';
 import { AddMaterial } from '../components/AddMaterial';
 import { PlayerBar, SourceSetup } from '../components/PlayerBar';
+import { PrintSheet } from '../components/PrintSheet';
 import { SongInfo } from '../components/SongInfo';
 import { TimingTool } from '../components/TimingTool';
 import { FavSong, linkLabel, StatusTag } from '../components/songs';
@@ -112,6 +113,7 @@ export function Song({ track: t, view }: { track: Track; view: string }) {
       {view === 'edit' ? <MaterialEditor track={t} />
         : view === 'import' ? <AddMaterial track={t} />
           : view === 'timing' && m && source ? <TimingTool track={t} material={m} />
+            : (view === 'print' || view === 'print-chords') && m && status !== 'none' ? <PrintSheet track={t} material={m} guitar={view === 'print-chords'} />
             : view === 'chords-edit' || (view === 'chords' && !reading) ? <ChartEditor track={t} />
             : view === 'timing' ? <p className="empty">要先有教材，再加上 YouTube 影片或音訊檔，才能標記時間。</p>
               : status === 'none' ? <NoMaterial t={t} />
@@ -253,6 +255,7 @@ function Learn({ t, guitar }: { t: Track; guitar: boolean }) {
         <Toggle on={s.showZh} onChange={(v) => setSettings({ showZh: v })}>中文</Toggle>
         {!guitar && <Toggle on={s.showFull} onChange={(v) => setSettings({ showFull: v })}>全行翻譯</Toggle>}
         {!guitar && <Toggle on={s.focus} onChange={(v) => { setSettings({ focus: v }); if (!v) setTimeout(() => scrollTo_(curRef.current), 0); }}>專注</Toggle>}
+        <Link className="btn small-btn" to={href('song', t.id, guitar ? 'print-chords' : 'print')}>匯出 PDF</Link>
       </div>
       {!guitar && (status === 'draft' || status === 'partial' || m.lyricsNeedsReview) && (
         <details className="review-note"><summary>教材說明{missing > 0 && `：${missing} 句有空白欄位`}</summary>

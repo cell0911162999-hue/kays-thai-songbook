@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useRef, useState } from 'react';
 import { bare, chartOf, chartsOf, chartText, chordsIn, isChord, lineFinder, parseCharts, pieces, sectionsFromChart, shiftBars, shifter, TODO } from '../domain/chart';
 import { allLines, lineText } from '../domain/material';
-import type { ChordAt, Line, Material, Track } from '../domain/types';
+import type { Chart, ChordAt, Line, Material, Track } from '../domain/types';
 import { getState, saveMaterial, useLibrary } from '../store/library';
 import { newMaterial } from './MaterialEditor';
 import { attempt, FileButton, href, Icon, Link, nav, toast } from './ui';
@@ -61,38 +61,19 @@ function Shape({ code }: { code: string }) {
 }
 
 interface ViewProps { m: Material; cur: string | undefined; onSelect: (id: string) => void; showRoman: boolean; showZh: boolean }
-export function ChartView({ m, cur, onSelect, showRoman, showZh }: ViewProps) {
-  const c = chartOf(m)!;
-  const all = chartsOf(m);
-  const on = all.indexOf(c);
+export const chartFacts = (c: Chart): string =>
+  [c.key && `Key ${c.key}`, c.capo && `Capo ${c.capo}`, c.tempo && `速度 ${c.tempo}`, c.time].filter(Boolean).join('，');
+export function UsedChords({ c, f }: { c: Chart; f: (x: string) => string }) {
+  return <div className="used" role="group" aria-label="用到的和弦">{chordsIn(c).map((x) => <span key={x}><b className="chord">{f(x)}</b>{!c.shift && c.shapes?.[x] && <Shape code={c.shapes[x]} />}</span>)}</div>;
+}
+
+/** 譜的內容，畫面和列印共用；沒有 onSelect 就是列印 */
+export function ChartBody({ m, c, cur, onSelect, showRoman, showZh }: Omit<ViewProps, 'onSelect' | 'cur'> & { c: Chart; cur?: string; onSelect?: (id: string) => void }) {
   const f = useMemo(() => shifter(c), [c]);
   const find = useMemo(() => lineFinder(m), [m]);
-  const shift = c.shift ?? 0;
-  // 連按時排隊寫入，每次都從最新存好的往上加
-  const queue = useRef<Promise<unknown>>(Promise.resolve());
-  const move = (d: 1 | -1) => { queue.current = queue.current.then(() => attempt(() => {
-    const now = getState().materials[m.songId];
-    const at = chartOf(now)!;
-    const n = Math.max(-11, Math.min(11, (at.shift ?? 0) + d));
-    return saveMaterial({ ...now, chart: undefined, charts: chartsOf(now).map((x) => (x === at ? { ...x, shift: n || undefined } : x)) });
-  })); };
-  const facts = [c.key && `Key ${c.key}`, c.capo && `Capo ${c.capo}`, c.tempo && `速度 ${c.tempo}`, c.time].filter(Boolean).join('，');
   const seen = new Set<string>();
   return (
-    <div className="chart">
-      {all.length > 1 && <div className="chips" role="group" aria-label="譜的版本">{all.map((x, i) => (
-        <button key={i} className={i === on ? 'chip on' : 'chip'} aria-pressed={i === on} onClick={() => attempt(() => saveMaterial({ ...getState().materials[m.songId], chartOn: i }))}>{x.name || `第 ${i + 1} 份`}</button>))}</div>}
-      {facts && <p>{facts}</p>}
-      <div className="used" role="group" aria-label="用到的和弦">{chordsIn(c).map((x) => <span key={x}><b className="chord">{f(x)}</b>{!shift && c.shapes?.[x] && <Shape code={c.shapes[x]} />}</span>)}</div>
-      {shift !== 0 && c.shapes && <p className="muted small">移調後指法不同，先不顯示指法圖。按回 0 就會出現。</p>}
-      <div className="row tight">
-        <span>移調</span>
-        <button className="btn tiny" aria-label="降半音" disabled={shift <= -11} onClick={() => move(-1)}>−</button>
-        <output className="time">{shift > 0 ? `+${shift}` : shift}</output>
-        <button className="btn tiny" aria-label="升半音" disabled={shift >= 11} onClick={() => move(1)}>+</button>
-        <Link className="btn small-btn" to={href('song', m.songId, 'chords-edit')}>編輯吉他譜</Link>
-      </div>
-      {shift !== 0 && c.sections.some((s) => s.rows.some((r) => r.kind === 'tab')) && <p className="muted small">六線譜的數字不會跟著移調，仍是原調。</p>}
+    <>
       {c.sections.map((s) => (
         <section key={s.id} id={`sec-${s.id}`}>
           <h2 className="sec-title">{s.title}</h2>
@@ -104,13 +85,48 @@ export function ChartView({ m, cur, onSelect, showRoman, showZh }: ViewProps) {
             const id = line && !seen.has(line.id) ? line.id : undefined;
             if (id) seen.add(id);
             return (
-              <div key={i} id={id && `line-${id}`} className={line && line.id === cur ? 'line current' : 'line'} aria-current={(line && line.id === cur) || undefined} onClick={() => line && onSelect(line.id)}>
+              <div key={i} id={id && `line-${id}`} className={line && line.id === cur ? 'line current' : 'line'} aria-current={(line && line.id === cur) || undefined} onClick={() => line && onSelect?.(line.id)}>
                 <div className="line-main"><Lyric line={line} text={line ? lineText(line) : r.text} chords={r.chords} f={f} showRoman={showRoman} showZh={showZh} /></div>
               </div>
             );
           })}
         </section>
       ))}
+    </>
+  );
+}
+
+export function ChartView({ m, cur, onSelect, showRoman, showZh }: ViewProps) {
+  const c = chartOf(m)!;
+  const all = chartsOf(m);
+  const on = all.indexOf(c);
+  const f = useMemo(() => shifter(c), [c]);
+  const shift = c.shift ?? 0;
+  // 連按時排隊寫入，每次都從最新存好的往上加
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const move = (d: 1 | -1) => { queue.current = queue.current.then(() => attempt(() => {
+    const now = getState().materials[m.songId];
+    const at = chartOf(now)!;
+    const n = Math.max(-11, Math.min(11, (at.shift ?? 0) + d));
+    return saveMaterial({ ...now, chart: undefined, charts: chartsOf(now).map((x) => (x === at ? { ...x, shift: n || undefined } : x)) });
+  })); };
+  const facts = chartFacts(c);
+  return (
+    <div className="chart">
+      {all.length > 1 && <div className="chips" role="group" aria-label="譜的版本">{all.map((x, i) => (
+        <button key={i} className={i === on ? 'chip on' : 'chip'} aria-pressed={i === on} onClick={() => attempt(() => saveMaterial({ ...getState().materials[m.songId], chartOn: i }))}>{x.name || `第 ${i + 1} 份`}</button>))}</div>}
+      {facts && <p>{facts}</p>}
+      <UsedChords c={c} f={f} />
+      {shift !== 0 && c.shapes && <p className="muted small">移調後指法不同，先不顯示指法圖。按回 0 就會出現。</p>}
+      <div className="row tight">
+        <span>移調</span>
+        <button className="btn tiny" aria-label="降半音" disabled={shift <= -11} onClick={() => move(-1)}>−</button>
+        <output className="time">{shift > 0 ? `+${shift}` : shift}</output>
+        <button className="btn tiny" aria-label="升半音" disabled={shift >= 11} onClick={() => move(1)}>+</button>
+        <Link className="btn small-btn" to={href('song', m.songId, 'chords-edit')}>編輯吉他譜</Link>
+      </div>
+      {shift !== 0 && c.sections.some((s) => s.rows.some((r) => r.kind === 'tab')) && <p className="muted small">六線譜的數字不會跟著移調，仍是原調。</p>}
+      <ChartBody m={m} c={c} cur={cur} onSelect={onSelect} showRoman={showRoman} showZh={showZh} />
     </div>
   );
 }
