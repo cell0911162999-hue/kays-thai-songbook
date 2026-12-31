@@ -7,10 +7,13 @@ import { applyTimes, clearTime, markStart, setTime, timesOf, type Times } from '
 import type { Material, Track } from '../domain/types';
 import { getState, saveMaterial, updateUser } from '../store/library';
 import * as player from '../store/player';
-import { attempt, confirmAsk, href, nav, toast } from './ui';
+import { setSettings, useSettings } from '../store/settings';
+import { Chunks } from './ChunkLine';
+import { attempt, confirmAsk, href, nav, toast, Toggle } from './ui';
 
 export function TimingTool({ track, material }: { track: Track; material: Material }) {
   const ps = player.usePlayer();
+  const s = useSettings();
   const lines = useMemo(() => allLines(material), [material]);
   const ids = useMemo(() => lines.map((l) => l.id), [lines]);
   const [times, setTimes] = useState<Times>(() => timesOf(lines));
@@ -67,12 +70,16 @@ export function TimingTool({ track, material }: { track: Track; material: Materi
       <h1>標記時間</h1>
       <p className="muted small">{youtube ? '播放影片' : '播放音訊'}，每聽到一句開始就按下面的大按鈕。前一句的終點會自動接上。已標 {done}／{ids.length} 句。</p>
       {material.lyricsNeedsReview && <p className="notice small">這份教材的段落與重複次序還沒核對。如果歌裡有重複段落沒列出來，請先到教材編輯補上，再標時間。</p>}
+      <div className="chips">
+        <Toggle on={s.showRoman} onChange={(v) => setSettings({ showRoman: v })}>拼音</Toggle>
+        <Toggle on={s.showZh} onChange={(v) => setSettings({ showZh: v })}>中文</Toggle>
+      </div>
       <ol className="timing-list" ref={listRef}>
         {lines.map((l, k) => (
           <li key={l.id} className={k === i ? 'on' : ''}>
             <button onClick={() => setI(k)} aria-current={k === i || undefined}>
-              <span className="timing-text" lang={l.type === 'chunks' ? 'th' : undefined}>{lineText(l)}</span>
-              <span className="muted small">{fullTitle(material.sections.find((s) => s.lines.includes(l))!)}</span>
+              <span className="timing-text">{l.type === 'chunks' ? <Chunks chunks={l.chunks} showRoman={s.showRoman} showZh={s.showZh} /> : lineText(l)}</span>
+              <span className="muted small">{fullTitle(material.sections.find((x) => x.lines.includes(l))!)}</span>
               <span className="time">{times[l.id].start === null ? '未標記' : `${formatPrecise(times[l.id].start)} 到 ${formatPrecise(times[l.id].end)}`}</span>
             </button>
           </li>

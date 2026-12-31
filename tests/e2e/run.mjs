@@ -315,6 +315,8 @@ await test('拖曳不會自己播；播放、暫停、變速', async () => {
 });
 await test('用影片標時間、自動跟句、單句循環', async () => {
   await go(p, song(SATHU, 'timing')); await p.waitForFunction(() => document.querySelector('.mark')?.disabled === false);
+  const first = p.locator('.timing-list li').first(); for (const x of ['สวัสดี', 'sà-wàt-dii', '你好']) ok(await first.getByText(x).isVisible(), `標時間沒有顯示 ${x}`);
+  await btn(p, '中文').click(); eq(await first.getByText('你好').count(), 0); await btn(p, '中文').click();
   for (const t of [0.5, 2, 4, 6, 8]) { await seek(t); await p.locator('.mark').click(); } await seek(10); await btn(p, '標記最後一句終點').click(); await layout(p, 'YouTube 標時間'); await p.screenshot({ path: `${shots}/18-yt-timing.png` }); await btn(p, '儲存').click(); await p.getByText('已儲存 5 句的時間').waitFor(); await btn(p, '離開').click();
   await loaded(); eq(await p.getByText('沒標時間').count() + await p.getByText('還沒標時間').count(), 0, '標完還在提示'); await p.locator('.line').nth(1).locator('.line-pick').click(); await p.locator('.ctl').first().click(); await p.locator('.option', { hasText: '這一句' }).click(); await btn(p, '關閉').click(); await btn(p, '播放').click();
   const s = []; for (let i = 0; i < 75; i++) { s.push(await cur(p)); await p.waitForTimeout(60); } const back = s.filter((x, i) => i && x < s[i - 1] - 0.8).length; ok(back >= 1, '沒有循環'); ok(Math.max(...s) < 4.4 && Math.min(...s.slice(3)) > 1.9, `範圍跑掉 ${Math.min(...s.slice(3))}–${Math.max(...s)}`);

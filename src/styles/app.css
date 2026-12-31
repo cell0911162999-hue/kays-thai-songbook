@@ -220,11 +220,14 @@ code { padding: .1rem .3rem; border-radius: 4px; background: var(--soft); font-f
 
 /* 標記時間 */
 .timing { padding-bottom: 18rem; }
+html:has(.timing) { scroll-padding: .5rem 0 18.5rem; }
 .timing-list { display: grid; gap: .2rem; }
 .timing-list li { border-left: 3px solid transparent; border-radius: 4px; }
 .timing-list li.on { background: var(--now); border-color: var(--marigold); }
 .timing-list button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .75rem; padding: .5rem .6rem; border: 0; background: none; text-align: left; }
-.timing-text { grid-column: 1 / -1; font: 400 1.2rem/1.7 var(--thai); }
+.timing-text { grid-column: 1 / -1; margin-bottom: .3rem; font: 400 1.2rem/1.7 var(--thai); }
+.timing-text .thai { font-size: 1.35rem; line-height: 1.6; }
+.timing-text .roman, .timing-text .zh { font-family: var(--ui); font-size: 1rem; line-height: 1.4; }
 .mark { flex: 1; min-height: 56px; font-size: 1.1rem; }
 
 /* 編輯 */
